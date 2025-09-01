@@ -1,0 +1,59 @@
+﻿@model ProjectBanHang.Models.Order
+@{
+    ViewBag.Title = "Xác nhận đơn hàng";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">Đặt hàng thành công!</h2>
+    <div class="alert alert-success">
+        Cảm ơn bạn đã đặt hàng! Đơn hàng của bạn đã được ghi nhận. Chúng tôi sẽ liên hệ để xác nhận trong thời gian sớm nhất.
+    </div>
+
+    <h4>Thông tin đơn hàng</h4>
+    <p><strong>Mã đơn hàng:</strong> @Model.Id</p>
+    <p><strong>Ngày đặt hàng:</strong> @Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Họ và tên:</strong> @Model.CustomerName</p>
+    <p><strong>Địa chỉ giao hàng:</strong> @Model.Address</p>
+    <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Phương thức thanh toán:</strong> @Model.TypePayment</p>
+
+    <h4>Chi tiết đơn hàng</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Kích thước</th>
+                <th>Số lượng</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                var size = item.Product.ProductVariants.FirstOrDefault(v => v.ProductId == item.ProductId)?.Size ?? "N/A";
+                <tr>
+                    <td>@item.Product.Title</td>
+                    <td>@size</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("N0")đ</td>
+                    <td>@((item.Price * item.Quantity).ToString("N0"))đ</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="total-price"><strong>Tổng cộng:</strong> @Model.TotalAmount.ToString("N0")đ</p>
+
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
+
+<style>
+    .total-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #dc2626;
+    }
+</style>

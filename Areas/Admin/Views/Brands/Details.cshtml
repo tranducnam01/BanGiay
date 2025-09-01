@@ -1,0 +1,70 @@
+﻿@model ProjectBanHang.Models.Brand
+
+@{
+    ViewBag.Title = "Chi tiết thương hiệu";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Chi tiết thương hiệu</h2>
+
+<div class="bg-white shadow rounded-lg p-6">
+    <h4 class="text-xl font-semibold mb-4">@Model.Title</h4>
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Tên thương hiệu</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Title)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Mô tả</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Description)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Link</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Link)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Quốc gia</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Country)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Title</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoTitle)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Description</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoDescription)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Keywords</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoKeywords)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Alias</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Alias)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Trạng thái</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(Model.IsActive ? "Hoạt động" : "Không hoạt động")</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Người tạo</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.CreatedBy)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày tạo</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.CreatedDate)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Người sửa</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày sửa</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.ModifiedDate)</dd>
+        </div>
+    </dl>
+</div>
+
+<div class="mt-6">
+    <a href="@Url.Action("Index")" class="text-blue-500 hover:underline">Quay lại danh sách</a>
+</div>

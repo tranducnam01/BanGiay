@@ -1,0 +1,108 @@
+﻿@model ProjectBanHang.ViewModel.RegisterVM
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<!-- CSS làm đẹp và căn giữa form -->
+<style>
+    body {
+        background: linear-gradient(to right, #e0f9b5, #a8dadc);
+        margin: 0;
+        padding: 0;
+    }
+
+    .register-page {
+        display: flex;
+        justify-content: center;
+        padding: 60px 15px; /* Cách top để không đè menu */
+    }
+
+    .register-wrapper {
+        width: 100%;
+        max-width: 900px;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.2); /* khung trong suốt nhẹ */
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+    }
+
+        .register-wrapper h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2a9d8f;
+            font-weight: 600;
+        }
+
+    .form-control {
+        border-radius: 8px;
+    }
+
+    .btn-success {
+        padding: 10px 30px;
+        font-weight: 500;
+        border-radius: 8px;
+    }
+
+    label {
+        font-weight: 500;
+    }
+</style>
+
+<!-- HTML nội dung form -->
+<div class="register-page">
+    <div class="register-wrapper">
+        <h2>Đăng ký tài khoản</h2>
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            <div class="row g-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Username)
+                    @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Username" })
+                    @Html.ValidationMessageFor(m => m.Username)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+                    @Html.ValidationMessageFor(m => m.Email)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Password)
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+                    @Html.ValidationMessageFor(m => m.Password)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.ConfirmPassword)
+                    @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control", placeholder = "Confirm Password" })
+                    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Mobile)
+                    @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control", placeholder = "Mobile" })
+                    @Html.ValidationMessageFor(m => m.Mobile)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.DateOfBirth)
+                    @Html.TextBoxFor(m => m.DateOfBirth, new { @class = "form-control", type = "date" })
+                    @Html.ValidationMessageFor(m => m.DateOfBirth)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Address)
+                    @Html.TextBoxFor(m => m.Address, new { @class = "form-control", placeholder = "Address" })
+                    @Html.ValidationMessageFor(m => m.Address)
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.City)
+                    @Html.TextBoxFor(m => m.City, new { @class = "form-control", placeholder = "City" })
+                    @Html.ValidationMessageFor(m => m.City)
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success">Đăng ký</button>
+            </div>
+        }
+    </div>
+</div>

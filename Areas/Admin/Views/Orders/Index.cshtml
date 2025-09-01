@@ -1,0 +1,75 @@
+﻿
+@model List<ProjectBanHang.Models.Order>
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-2xl font-semibold mb-6">Quản lý đơn hàng</h2>
+    <table class="w-full border-collapse">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-3 text-left">Mã đơn hàng</th>
+                <th class="p-3 text-left">Khách hàng</th>
+                <th class="p-3 text-left">Ngày đặt hàng</th>
+                <th class="p-3 text-left">Tổng tiền</th>
+                <th class="p-3 text-left">Trạng thái</th>
+                <th class="p-3 text-left">Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr class="border-b">
+                    <td class="p-3">@order.Id</td>
+                    <td class="p-3">@order.CustomerName</td>
+                    <td class="p-3">@order.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="p-3">@order.TotalAmount.ToString("N0")đ</td>
+                    <td class="p-3">
+                        <select class="status-select border rounded px-2 py-1" data-order-id="@order.Id">
+                            <option value="Pending" @(order.Status == "Pending" ? "selected" : "")>Chờ xử lý</option>
+                            <option value="Confirmed" @(order.Status == "Confirmed" ? "selected" : "")>Đã xác nhận</option>
+                            <option value="Shipped" @(order.Status == "Shipped" ? "selected" : "")>Đã giao hàng</option>
+                            <option value="Delivered" @(order.Status == "Delivered" ? "selected" : "")>Hoàn tất</option>
+                            <option value="Cancelled" @(order.Status == "Cancelled" ? "selected" : "")>Đã hủy</option>
+                        </select>
+                    </td>
+                    <td class="p-3">
+                        <a href="@Url.Action("Details", "Orders", new { area = "Admin", id = order.Id })" class="text-blue-500 hover:underline">Xem chi tiết</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.status-select').forEach(select => {
+            select.addEventListener('change', function () {
+                const orderId = this.dataset.orderId;
+                const status = this.value;
+
+                fetch('@Url.Action("UpdateStatus", "Orders", new { area = "Admin" })', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `orderId=${orderId}&status=${status}`
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                        } else {
+                            alert(data.message);
+                        }
+                    })
+                    .catch(error => {
+                        alert('Đã xảy ra lỗi khi cập nhật trạng thái.');
+                    });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,106 @@
+﻿@model ProjectBanHang.Identity.AppUser
+
+@{
+    ViewBag.Title = "Sửa người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Sửa người dùng</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="bg-white shadow rounded-lg p-6">
+        <div class="grid grid-cols-1 gap-6">
+            @Html.HiddenFor(model => model.Id)
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tên người dùng</label>
+                @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Mật khẩu mới (để trống nếu không thay đổi)</label>
+                <input type="password" name="newPassword" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" />
+                <span class="text-red-500 text-sm mt-1">
+                    @if (ViewData.ModelState["newPassword"] != null && ViewData.ModelState["newPassword"].Errors.Any())
+                    {
+                        @ViewData.ModelState["newPassword"].Errors.First().ErrorMessage
+                    }
+                </span>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Xác nhận mật khẩu mới</label>
+                <input type="password" name="confirmNewPassword" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" />
+                <span class="text-red-500 text-sm mt-1">
+                    @if (ViewData.ModelState["confirmNewPassword"] != null && ViewData.ModelState["confirmNewPassword"].Errors.Any())
+                    {
+                        @ViewData.ModelState["confirmNewPassword"].Errors.First().ErrorMessage
+                    }
+                </span>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Họ tên</label>
+                @Html.EditorFor(model => model.FullName, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+                @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Ngày sinh</label>
+                @Html.EditorFor(model => model.Birthday, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", @type = "date" } })
+                @Html.ValidationMessageFor(model => model.Birthday, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Địa chỉ</label>
+                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Thành phố</label>
+                @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Ảnh đại diện (URL)</label>
+                @Html.EditorFor(model => model.Avatar, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Avatar, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Vai trò</label>
+                @Html.DropDownList("role", (IEnumerable<SelectListItem>)ViewBag.Roles, "Chọn vai trò", new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" })
+            </div>
+
+            <div class="mt-6">
+                <button type="submit" class="bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="mt-6">
+    <a href="@Url.Action("Index")" class="text-blue-500 hover:underline">Quay lại danh sách</a>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,141 @@
+﻿@model List<ProjectBanHang.Models.Order>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<style>
+    .order-history-container {
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .order-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+        .order-table th,
+        .order-table td {
+            padding: 12px 15px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .order-table th {
+            background-color: #2a9d8f;
+            color: white;
+            font-weight: 600;
+        }
+
+        .order-table tr {
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+
+            .order-table tr:hover {
+                background-color: #e0f7f5;
+            }
+
+    .order-image {
+        max-width: 50px;
+        max-height: 50px;
+        border-radius: 5px;
+        object-fit: cover;
+    }
+
+    .btn-details {
+        background-color: #f4a261;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-details:hover {
+            background-color: #e76f51;
+            color: white;
+        }
+
+    .no-orders {
+        text-align: center;
+        color: #666;
+        padding: 20px;
+    }
+</style>
+
+<div class="order-history-container">
+    <h2 class="mb-4" style="color: #2a9d8f;">Lịch sử đơn hàng</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <p class="no-orders">Bạn chưa có đơn hàng nào.</p>
+    }
+    else
+    {
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn hàng</th>
+                    <th>Ngày đặt hàng</th>
+                    <th>Ảnh sản phẩm</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Tổng cộng</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    foreach (var detail in order.OrderDetails)
+                    {
+                        var firstImage = detail.Product.ProductImages.FirstOrDefault();
+                        var imageSrc = firstImage != null && firstImage.ImageData != null
+                            ? $"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImageData)}"
+                            : "/img/no-image.png";
+                        <tr>
+                            <td>@order.Id</td>
+                            <td>@order.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td><img src="@imageSrc" alt="Product Image" class="order-image" /></td>
+                            <td>@detail.Product.Title</td>
+                            <td>@order.TotalAmount.ToString("N0")đ</td>
+                            <td>
+                                @{
+                                    string statusText = "Không xác định";
+                                    switch (order.Status)
+                                    {
+                                        case "Pending":
+                                            statusText = "Đang chờ xử lý";
+                                            break;
+                                        case "Confirmed":
+                                            statusText = "Đã xác nhận";
+                                            break;
+                                        case "Shipped":
+                                            statusText = "Đang giao hàng";
+                                            break;
+                                        case "Delivered":
+                                            statusText = "Đã giao hàng";
+                                            break;
+                                        case "Cancelled":
+                                            statusText = "Đã hủy";
+                                            break;
+                                    }
+                                }
+                                @statusText
+                            </td>
+                            <td>
+                                <a href="@Url.Action("OrderConfirmation", "Cart", new { orderId = order.Id })" class="btn-details">Xem chi tiết</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    }
+</div>

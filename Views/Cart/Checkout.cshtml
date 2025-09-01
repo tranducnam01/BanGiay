@@ -1,0 +1,490 @@
+﻿@model ProjectBanHang.Models.CheckoutViewModel
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Thanh toán";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+    var userId = User.Identity.GetUserId();
+    var userManager = new Microsoft.AspNet.Identity.UserManager<ProjectBanHang.Identity.AppUser>(new Microsoft.AspNet.Identity.EntityFramework.UserStore<ProjectBanHang.Identity.AppUser>(new ProjectBanHang.Identity.AppDbContext()));
+    var user = userId != null ? userManager.FindById(userId) : null;
+    var defaultFullName = user?.FullName ?? Model.FullName ?? "";
+    var defaultEmail = user?.Email ?? Model.Email ?? "";
+    var defaultPhone = user?.PhoneNumber ?? Model.PhoneNumber ?? "";
+    var defaultAddress = user?.Address ?? Model.Address ?? "";
+    var defaultAvatar = user?.Avatar != null ? user.Avatar : "/img/no-avatar.png";
+}
+
+<style>
+    .checkout-container {
+        padding: 30px 0;
+        background-color: #f5f5f5;
+    }
+
+    .section-title {
+        color: #2a9d8f;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #2a9d8f;
+        padding-bottom: 10px;
+    }
+
+    .customer-info {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 5px;
+        border: 1px solid #ced4da;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #2a9d8f;
+            box-shadow: 0 0 5px rgba(42, 157, 143, 0.3);
+        }
+
+    .text-danger {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.875rem;
+    }
+
+    .field-validation-error {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .input-validation-error {
+        border: 1px solid #dc2626 !important;
+    }
+
+    .toggle-checkbox {
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    .avatar-preview {
+        max-width: 50px;
+        max-height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+
+    .order-summary {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 20px;
+    }
+
+    .order-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+    .order-item-details {
+        flex: 1;
+    }
+
+        .order-item-details h6 {
+            margin: 0;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .order-item-details p {
+            margin: 5px 0 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+    .order-item-price {
+        font-weight: 600;
+        color: #2a9d8f;
+    }
+
+    .total-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #dc2626;
+        margin-top: 15px;
+    }
+
+    .btn-primary {
+        background-color: #2a9d8f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #e76f51;
+        }
+
+        .btn-primary:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+    #paymentError {
+        color: #dc2626;
+        font-weight: bold;
+        margin-top: 10px;
+        display: none;
+    }
+
+    .alert-danger {
+        background-color: #fee2e2;
+        color: #dc2626;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+    }
+</style>
+
+<div class="checkout-container">
+    <div class="container">
+        <h2 class="mb-4">Thanh toán</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+            </div>
+        }
+
+        <div class="row">
+            <!-- Thông tin khách hàng -->
+            <div class="col-md-8">
+                <div class="customer-info">
+                    <h4 class="section-title">Thông tin giao hàng</h4>
+                    @if (user != null && !string.IsNullOrEmpty(defaultAvatar))
+                    {
+                        <img src="@defaultAvatar" alt="Avatar" class="avatar-preview" />
+                    }
+                    @using (Html.BeginForm("Checkout", "Cart", FormMethod.Post, new { id = "checkoutForm" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.TotalAmount, new { id = "hiddenTotalAmount" })
+                        @Html.HiddenFor(model => model.VnpBankCode)
+                        @Html.HiddenFor(model => model.TypePaymentVN) <!-- Thêm hidden field cho TypePaymentVN -->
+
+                        <div class="toggle-checkbox">
+                            <input type="checkbox" id="useExistingInfo" checked="checked" onchange="toggleCustomerInfo()" />
+                            <label for="useExistingInfo">Sử dụng thông tin của tôi</label>
+                        </div>
+
+                        <div id="customerInfoFields">
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.FullName, "Họ và tên", new { @class = "form-label" })
+                                @Html.TextBoxFor(model => model.FullName, new { @class = "form-control", required = "required", @value = defaultFullName })
+                                @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.Address, "Địa chỉ giao hàng", new { @class = "form-label" })
+                                @Html.TextBoxFor(model => model.Address, new { @class = "form-control", required = "required", @value = defaultAddress })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.PhoneNumber, "Số điện thoại", new { @class = "form-label" })
+                                @Html.TextBoxFor(model => model.PhoneNumber, new { @class = "form-control", required = "required", @value = defaultPhone })
+                                @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.Email, "Email", new { @class = "form-label" })
+                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control", required = "required", type = "email", @value = defaultEmail })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Hình thức thanh toán</label>
+                            @Html.DropDownListFor(model => model.PaymentMethod, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Thanh toán khi nhận hàng (COD)", Value = "COD", Selected = true },
+                                new SelectListItem { Text = "Chuyển khoản qua VNPAY", Value = "VNPAY" },
+                                new SelectListItem { Text = "Chuyển khoản qua MoMo", Value = "MoMo" }
+                            }, new { @class = "form-control", id = "drTypePayment" })
+                            @Html.ValidationMessageFor(model => model.PaymentMethod, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group" id="load_form_payment" style="display:none;">
+                            <h4><label>Chọn phương thức thanh toán:</label><br /></h4>
+                            <h5>Cách 1: Chuyển hướng sang VNPAY chọn phương thức thanh toán</h5>
+                            <label><input type="radio" name="TypePaymentVN" value="0" checked /> Cổng thanh toán VNPAY (hiển thị tất cả)</label>
+                            <h5>Cách 2: Tách phương thức thanh toán tại site của Merchant</h5>
+                            <label><input type="radio" name="TypePaymentVN" value="1" /> Thanh toán qua ứng dụng hỗ trợ VNPAYQR </label><br />
+                            <label><input type="radio" name="TypePaymentVN" value="2" /> ATM-Tài khoản ngân hàng nội địa </label><br />
+                            <div id="bankSelection" style="display:none; margin-left: 20px;">
+                                <label>Chọn ngân hàng:</label>
+                                @Html.DropDownList("VnpBankCode", new List<SelectListItem>
+                                {
+                                    new SelectListItem { Text = "Chọn ngân hàng", Value = "", Disabled = true, Selected = true },
+                                    new SelectListItem { Text = "Vietcombank", Value = "VCB" },
+                                    new SelectListItem { Text = "VietinBank", Value = "VTB" },
+                                    new SelectListItem { Text = "BIDV", Value = "BIDV" },
+                                    new SelectListItem { Text = "Techcombank", Value = "TCB" }
+                                }, new { @class = "form-control", id = "ddlVnpBankCode" })
+                                <span id="bankError" class="text-danger" style="display:none;">Vui lòng chọn ngân hàng!</span>
+                            </div>
+                            <label><input type="radio" name="TypePaymentVN" value="3" /> Thanh toán qua thẻ quốc tế </label><br />
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.Locale, "Ngôn ngữ", new { @class = "form-label" })
+                                @Html.DropDownListFor(model => model.Locale, new List<SelectListItem>
+                                {
+                                    new SelectListItem { Text = "Tiếng Việt", Value = "vn", Selected = true },
+                                    new SelectListItem { Text = "English", Value = "en" }
+                                }, new { @class = "form-control", required = "required" })
+                                @Html.ValidationMessageFor(model => model.Locale, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div id="paymentError" class="text-danger" style="margin-top: 10px;"></div>
+                        <button type="submit" class="btn btn-primary" id="placeOrderBtn">Đặt hàng</button>
+                    }
+                </div>
+            </div>
+
+            <!-- Tóm tắt đơn hàng -->
+            <div class="col-md-4">
+                <div class="order-summary">
+                    <h4 class="section-title">Tóm tắt đơn hàng</h4>
+                    @if (Model != null)
+                    {
+                        if (Model.BuyNowItems != null && Model.BuyNowItems.Any())
+                        {
+                            foreach (var item in Model.BuyNowItems)
+                            {
+                                var firstImage = item.ProductImages?.FirstOrDefault();
+                                var imageSrc = firstImage != null && firstImage.ImageData != null
+                                    ? $"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImageData)}"
+                                    : "/img/no-image.png";
+                                <div class="order-item">
+                                    <img src="@imageSrc" alt="@item.ProductTitle" />
+                                    <div class="order-item-details">
+                                        <h6>@item.ProductTitle</h6>
+                                        <p>Size: @item.Size, Số lượng: @item.Quantity</p>
+                                    </div>
+                                    <div class="order-item-price">
+                                        @((item.Price * item.Quantity).ToString("N0"))đ
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else if (Model.Cart != null && Model.Cart.CartDetails != null && Model.Cart.CartDetails.Any())
+                        {
+                            foreach (var item in Model.Cart.CartDetails)
+                            {
+                                var priceToUse = item.Product.ProductVariants.FirstOrDefault(v => v.Size == item.Size)?.VariantPrice ??
+                                                 (item.Product.DiscountPrice.HasValue && item.Product.DiscountPrice < item.Product.Price ? item.Product.DiscountPrice.Value : item.Product.Price);
+                                var firstImage = item.Product.ProductImages?.FirstOrDefault();
+                                var imageSrc = firstImage != null && firstImage.ImageData != null
+                                    ? $"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImageData)}"
+                                    : "/img/no-image.png";
+                                <div class="order-item">
+                                    <img src="@imageSrc" alt="@item.Product.Title" />
+                                    <div class="order-item-details">
+                                        <h6>@item.Product.Title</h6>
+                                        <p>Size: @item.Size, Số lượng: @item.Quantity</p>
+                                    </div>
+                                    <div class="order-item-price">
+                                        @((priceToUse * item.Quantity).ToString("N0"))đ
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-danger">Đơn hàng trống hoặc không thể tải thông tin.</p>
+                        }
+                        <hr />
+                        <div class="d-flex justify-content-between">
+                            <span class="total-price">Tổng cộng:</span>
+                            <span class="total-price">@Model.TotalAmount.ToString("N0")đ</span>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Không thể tải thông tin đơn hàng.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @@Scripts.Render("~/bundles/jquery")
+    @@Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            $("#checkoutForm").on("submit", function (e) {
+                console.log("Form submitted");
+                $("#paymentError").hide().text(""); // Reset thông báo lỗi
+
+                if (!$(this).valid()) {
+                    console.log("Validation failed");
+                    $("#placeOrderBtn").html("Đặt hàng").prop("disabled", false);
+                    return false;
+                }
+
+                var paymentMethod = $("#drTypePayment").val();
+                if (paymentMethod === "VNPAY") {
+                    var typePaymentVN = $('input[name="TypePaymentVN"]:checked').val();
+                    var vnpBankCode = "";
+
+                    switch (typePaymentVN) {
+                        case "0":
+                            vnpBankCode = ""; // Giao diện mặc định
+                            break;
+                        case "1":
+                            vnpBankCode = "VNPAYQR";
+                            break;
+                        case "2":
+                            vnpBankCode = $("#ddlVnpBankCode").val() || "";
+                            if (vnpBankCode === "") {
+                                $("#bankError").show();
+                                $("#placeOrderBtn").html("Đặt hàng").prop("disabled", false);
+                                return false;
+                            }
+                            break;
+                        case "3":
+                            vnpBankCode = "INTCARD";
+                            break;
+                        default:
+                            vnpBankCode = "";
+                            break;
+                    }
+                    console.log("VnpBankCode:", vnpBankCode);
+                    $("#VnpBankCode").val(vnpBankCode); // Cập nhật giá trị hidden field
+                    $("#TypePaymentVN").val(typePaymentVN); // Cập nhật giá trị hidden field cho TypePaymentVN
+                }
+
+                // Log giá trị TotalAmount trước khi gửi
+                var totalAmount = $("#hiddenTotalAmount").val();
+                console.log("TotalAmount before submit:", totalAmount);
+
+                $("#placeOrderBtn").html("Đang xử lý...").prop("disabled", true);
+
+                // Kiểm tra lỗi từ server sau khi submit
+                var error = "@ViewBag.Error";
+                if (error) {
+                    $("#paymentError").text(error).show();
+                    $("#placeOrderBtn").html("Đặt hàng").prop("disabled", false);
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // Lưu trữ thông tin ban đầu từ Razor
+            var userInfo = {
+                fullName: "@defaultFullName",
+                address: "@defaultAddress",
+                phoneNumber: "@defaultPhone",
+                email: "@defaultEmail"
+            };
+
+            // Điền thông tin ban đầu vào form
+            $("#FullName").val(userInfo.fullName);
+            $("#Address").val(userInfo.address);
+            $("#PhoneNumber").val(userInfo.phoneNumber);
+            $("#Email").val(userInfo.email);
+
+            // Lưu trữ thông tin ban đầu để toggle
+            var originalInfo = {
+                fullName: userInfo.fullName,
+                address: userInfo.address,
+                phoneNumber: userInfo.phoneNumber,
+                email: userInfo.email
+            };
+
+            // Hàm xử lý khi checkbox thay đổi
+            window.toggleCustomerInfo = function () {
+                var useExisting = $("#useExistingInfo").is(":checked");
+                if (useExisting) {
+                    $("#FullName").val(originalInfo.fullName);
+                    $("#Address").val(originalInfo.address);
+                    $("#PhoneNumber").val(originalInfo.phoneNumber);
+                    $("#Email").val(originalInfo.email);
+                    $("#customerInfoFields input").prop("readonly", true);
+                    console.log("Using existing info:", originalInfo);
+                } else {
+                    $("#FullName").val("");
+                    $("#Address").val("");
+                    $("#PhoneNumber").val("");
+                    $("#Email").val("");
+                    $("#customerInfoFields input").prop("readonly", false);
+                    $("#FullName").focus();
+                    console.log("Cleared info");
+                }
+            };
+
+            // Hiển thị/ẩn form phương thức thanh toán VNPAY
+            $("#drTypePayment").change(function () {
+                var value = $(this).val();
+                $("#load_form_payment").toggle(value === "VNPAY" || value === "MoMo");
+                if (value !== "VNPAY") {
+                    $("#bankSelection").hide();
+                }
+            });
+
+            // Hiển thị/ẩn dropdown ngân hàng khi chọn TypePaymentVN
+            $('input[name="TypePaymentVN"]').change(function () {
+                var value = $(this).val();
+                $("#bankSelection").toggle(value === "2");
+                if (value !== "2") {
+                    $("#ddlVnpBankCode").val("");
+                    $("#bankError").hide();
+                }
+            });
+
+            // Gọi hàm lần đầu để kiểm tra giá trị ban đầu
+            if ($("#drTypePayment").val() === "VNPAY" || $("#drTypePayment").val() === "MoMo") {
+                $("#load_form_payment").show();
+            }
+            var initialTypePaymentVN = $('input[name="TypePaymentVN"]:checked').val();
+            if (initialTypePaymentVN === "2") {
+                $("#bankSelection").show();
+            }
+
+            // Gọi hàm lần đầu để điền thông tin khi trang load
+            toggleCustomerInfo();
+        });
+    </script>
+}

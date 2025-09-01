@@ -1,0 +1,53 @@
+﻿
+@model ProjectBanHang.Models.Order
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg p-6">
+    <h2 class="text-2xl font-semibold mb-6">Chi tiết đơn hàng - Mã: @Model.Id</h2>
+    <div class="grid grid-cols-2 gap-4 mb-6">
+        <div>
+            <p><strong>Khách hàng:</strong> @Model.CustomerName</p>
+            <p><strong>Ngày đặt hàng:</strong> @Model.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</p>
+            <p><strong>Địa chỉ giao hàng:</strong> @Model.Address</p>
+        </div>
+        <div>
+            <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>Phương thức thanh toán:</strong> @Model.TypePayment</p>
+            <p><strong>Trạng thái:</strong> @Model.Status</p>
+        </div>
+    </div>
+
+    <h3 class="text-xl font-semibold mb-4">Chi tiết đơn hàng</h3>
+    <table class="w-full border-collapse">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-3 text-left">Sản phẩm</th>
+                <th class="p-3 text-left">Kích thước</th>
+                <th class="p-3 text-left">Số lượng</th>
+                <th class="p-3 text-left">Đơn giá</th>
+                <th class="p-3 text-left">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                var size = item.Product.ProductVariants.FirstOrDefault(v => v.ProductId == item.ProductId)?.Size ?? "N/A";
+                <tr class="border-b">
+                    <td class="p-3">@item.Product.Title</td>
+                    <td class="p-3">@size</td>
+                    <td class="p-3">@item.Quantity</td>
+                    <td class="p-3">@item.Price.ToString("N0")đ</td>
+                    <td class="p-3">@((item.Price * item.Quantity).ToString("N0"))đ</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="text-xl font-semibold mt-4 text-red-600"><strong>Tổng cộng:</strong> @Model.TotalAmount.ToString("N0")đ</p>
+    <a href="@Url.Action("Index", "Orders", new { area = "Admin" })" class="mt-4 inline-block bg-main text-white px-4 py-2 rounded hover:bg-accent">Quay lại</a>
+</div>
+

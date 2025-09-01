@@ -1,0 +1,60 @@
+﻿@model ProjectBanHang.Identity.AppUser
+
+@{
+    ViewBag.Title = "Chi tiết người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Chi tiết người dùng</h2>
+
+<div class="bg-white shadow rounded-lg p-6">
+    <div class="flex items-center mb-4">
+        @if (!string.IsNullOrEmpty(Model.Avatar))
+        {
+            <img src="@Model.Avatar" alt="Avatar" class="w-16 h-16 rounded-full mr-4" />
+        }
+        else
+        {
+            <img src="https://i.pravatar.cc/40" alt="Default Avatar" class="w-16 h-16 rounded-full mr-4" />
+        }
+        <h4 class="text-xl font-semibold">@Model.UserName</h4>
+    </div>
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Tên người dùng</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.UserName)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Email</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Email)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Họ tên</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.FullName)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Số điện thoại</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.PhoneNumber)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày sinh</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Birthday)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Địa chỉ</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Address)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Thành phố</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.City)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Vai trò</dt>
+            <dd class="mt-1 text-sm text-gray-900">@ViewBag.Roles</dd>
+        </div>
+    </dl>
+</div>
+
+<div class="mt-6">
+    <a href="@Url.Action("Index")" class="text-blue-500 hover:underline">Quay lại danh sách</a>
+</div>

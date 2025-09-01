@@ -1,0 +1,94 @@
+﻿@model ProjectBanHang.Models.ProductCategory
+
+@{
+    ViewBag.Title = "Xóa danh mục sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Xóa danh mục sản phẩm</h2>
+
+<h3 class="text-lg font-medium text-gray-900 mb-4">Bạn có chắc chắn muốn xóa danh mục này?</h3>
+
+<div class="bg-white shadow rounded-lg p-6">
+    <div class="mb-4">
+        <h4 class="text-xl font-semibold">@Model.Title</h4>
+    </div>
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Tên danh mục</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Title)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Mô tả</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Description)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Biểu tượng</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Icon)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Danh mục cha</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(Model.ParentCategory != null ? Model.ParentCategory.Title : "Không có")</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Thứ tự hiển thị</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.DisplayOrder)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Title</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoTitle)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Description</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoDescription)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">SEO Keywords</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.SeoKeywords)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Alias</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Alias)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Trạng thái</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(Model.IsActive ? "Kích hoạt" : "Không kích hoạt")</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Số sản phẩm</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Model.Products.Count</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày tạo</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.CreatedDate)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Người tạo</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.CreatedBy)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày sửa</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.ModifiedDate)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Người sửa</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.ModifiedBy)</dd>
+        </div>
+    </dl>
+
+    @if (Model.Products.Any())
+    {
+        <div class="mt-4 text-red-500">
+            Không thể xóa danh mục này vì vẫn còn @Model.Products.Count sản phẩm liên quan.
+        </div>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="mt-6">
+            <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 @(Model.Products.Any() ? "cursor-not-allowed opacity-50" : "")" @(Model.Products.Any() ? "disabled" : "")>Xóa danh mục</button>
+            <a href="@Url.Action("Index")" class="ml-4 text-blue-500 hover:underline">Hủy</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,328 @@
+﻿@model ProjectBanHang.Models.Cart
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="fs-4 fw-bold mb-4">Giỏ hàng của bạn</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    @if (Model != null && Model.CartDetails.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Hình ảnh</th>
+                    <th>Sản phẩm</th>
+                    <th>Kích thước</th>
+                    <th>Màu sắc</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Tổng</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CartDetails)
+                {
+                    var product = item.Product;
+                    var variant = product.ProductVariants.FirstOrDefault(v => v.Size == item.Size);
+                    var defaultImage = product.ProductImages.FirstOrDefault(img => img.IsDefault)?.ImageData != null
+                        ? Convert.ToBase64String(product.ProductImages.FirstOrDefault(img => img.IsDefault).ImageData)
+                        : null;
+
+                    // Tính giá dựa trên VariantPrice hoặc Product.Price
+                    decimal priceToUse;
+                    if (variant != null && variant.VariantPrice.HasValue)
+                    {
+                        priceToUse = variant.VariantPrice.Value;
+                    }
+                    else if (product.DiscountPrice.HasValue && product.DiscountPrice < product.Price)
+                    {
+                        priceToUse = product.DiscountPrice.Value;
+                    }
+                    else
+                    {
+                        priceToUse = product.Price;
+                    }
+
+                    var total = priceToUse * item.Quantity;
+
+                    <tr>
+                        <td style="width: 100px;">
+                            @if (!string.IsNullOrEmpty(defaultImage))
+                            {
+                                <img src="data:image/jpeg;base64,@defaultImage" class="img-fluid" style="max-height: 80px; object-fit: contain;" alt="@product.Title" />
+                            }
+                            else
+                            {
+                                <span>Không có ảnh</span>
+                            }
+                        </td>
+                        <td>@product.Title</td>
+                        <td>@item.Size</td>
+                        <td>@(variant?.Color ?? "N/A")</td>
+                        <td>
+                            @if (product.DiscountPrice.HasValue && product.DiscountPrice < product.Price && (variant == null || !variant.VariantPrice.HasValue))
+                            {
+                                <span class="text-muted text-decoration-line-through">@(((decimal)product.Price).ToString("N0"))đ</span>
+                                <br />
+                                <span class="text-danger">@(((decimal)product.DiscountPrice).ToString("N0"))đ</span>
+                            }
+                            else
+                            {
+                                <span class="text-danger">@(((decimal)priceToUse).ToString("N0"))đ</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="input-group" style="width: 120px;">
+                                <button class="btn btn-outline-secondary decrease-quantity" data-cart-detail-id="@item.Id">-</button>
+                                <input type="text" class="form-control text-center quantity" value="@item.Quantity" readonly />
+                                <button class="btn btn-outline-secondary increase-quantity" data-cart-detail-id="@item.Id">+</button>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="text-danger item-total">@(((decimal)total).ToString("N0"))đ</span>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("RemoveFromCart", "Cart", new { cartDetailId = item.Id })" class="btn btn-sm btn-danger">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="6" class="text-end fw-bold">Tổng cộng:</td>
+                    <td colspan="2" class="text-danger fw-bold">
+                        @{
+                            var grandTotal = Model.CartDetails.Sum(item =>
+                            {
+                                var itemVariant = item.Product.ProductVariants.FirstOrDefault(v => v.Size == item.Size);
+                                decimal itemPrice;
+                                if (itemVariant != null && itemVariant.VariantPrice.HasValue)
+                                {
+                                    itemPrice = itemVariant.VariantPrice.Value;
+                                }
+                                else if (item.Product.DiscountPrice.HasValue && item.Product.DiscountPrice < item.Product.Price)
+                                {
+                                    itemPrice = item.Product.DiscountPrice.Value;
+                                }
+                                else
+                                {
+                                    itemPrice = item.Product.Price;
+                                }
+                                return itemPrice * item.Quantity;
+                            });
+                        }
+                        <span id="grand-total">@(((decimal)grandTotal).ToString("N0"))đ</span>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="text-end">
+            <a href="@Url.Action("ClearCart", "Cart")" class="btn btn-danger me-2" onclick="return confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng không?')">Xóa tất cả</a>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary me-2">Tiếp tục mua sắm</a>
+            <a href="@Url.Action("Checkout", "Cart")" class="btn btn-primary">Thanh toán</a>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <p class="text-muted">Giỏ hàng của bạn đang trống.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Tiếp tục mua sắm</a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Tăng số lượng
+            $('.increase-quantity').on('click', function () {
+                var cartDetailId = $(this).data('cart-detail-id');
+                var $quantityInput = $(this).siblings('.quantity');
+                var $itemTotal = $(this).closest('tr').find('.item-total');
+                var $grandTotal = $('#grand-total');
+
+                $.ajax({
+                    url: '@Url.Action("UpdateQuantity", "Cart")',
+                    type: 'POST',
+                    data: {
+                        cartDetailId: cartDetailId,
+                        change: 1
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            var newQuantity = response.newQuantity;
+                            $quantityInput.val(newQuantity);
+
+                            // Cập nhật tổng tiền của sản phẩm
+                            var price = parseFloat(response.price);
+                            var total = price * newQuantity;
+                            $itemTotal.text(total.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật tổng tiền giỏ hàng
+                            var grandTotal = response.grandTotal;
+                            $grandTotal.text(grandTotal.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật badge
+                            $('.cart-badge').text(response.cartItemCount).show();
+                        } else {
+                            alert('Có lỗi xảy ra: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi khi cập nhật số lượng.');
+                    }
+                });
+            });
+
+            // Giảm số lượng
+            $('.decrease-quantity').on('click', function () {
+                var cartDetailId = $(this).data('cart-detail-id');
+                var $quantityInput = $(this).siblings('.quantity');
+                var $itemTotal = $(this).closest('tr').find('.item-total');
+                var $grandTotal = $('#grand-total');
+
+                $.ajax({
+                    url: '@Url.Action("UpdateQuantity", "Cart")',
+                    type: 'POST',
+                    data: {
+                        cartDetailId: cartDetailId,
+                        change: -1
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            var newQuantity = response.newQuantity;
+                            $quantityInput.val(newQuantity);
+
+                            // Cập nhật tổng tiền của sản phẩm
+                            var price = parseFloat(response.price);
+                            var total = price * newQuantity;
+                            $itemTotal.text(total.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật tổng tiền giỏ hàng
+                            var grandTotal = response.grandTotal;
+                            $grandTotal.text(grandTotal.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật badge
+                            if (response.cartItemCount > 0) {
+                                $('.cart-badge').text(response.cartItemCount).show();
+                            } else {
+                                $('.cart-badge').hide();
+                            }
+
+                            // Nếu số lượng bằng 0, xóa dòng sản phẩm
+                            if (newQuantity <= 0) {
+                                $quantityInput.closest('tr').remove();
+                                if ($('tbody tr').length === 0) {
+                                    window.location.reload();
+                                }
+                            }
+                        } else {
+                            alert('Có lỗi xảy ra: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi khi cập nhật số lượng.');
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            // Tăng số lượng
+            $('.increase-quantity').on('click', function () {
+                var cartDetailId = $(this).data('cart-detail-id');
+                var $quantityInput = $(this).siblings('.quantity');
+                var $itemTotal = $(this).closest('tr').find('.item-total');
+                var $grandTotal = $('#grand-total');
+
+                $.ajax({
+                    url: '@Url.Action("UpdateQuantity", "Cart")',
+                    type: 'POST',
+                    data: {
+                        cartDetailId: cartDetailId,
+                        change: 1
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            var newQuantity = response.newQuantity;
+                            $quantityInput.val(newQuantity);
+
+                            // Cập nhật tổng tiền của sản phẩm
+                            var price = parseFloat(response.price);
+                            var total = price * newQuantity;
+                            $itemTotal.text(total.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật tổng tiền giỏ hàng
+                            var grandTotal = response.grandTotal;
+                            $grandTotal.text(grandTotal.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật badge giỏ hàng
+                            loadCartItemCount();
+                        } else {
+                            alert('Có lỗi xảy ra: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi khi cập nhật số lượng.');
+                    }
+                });
+            });
+
+            // Giảm số lượng
+            $('.decrease-quantity').on('click', function () {
+                var cartDetailId = $(this).data('cart-detail-id');
+                var $quantityInput = $(this).siblings('.quantity');
+                var $itemTotal = $(this).closest('tr').find('.item-total');
+                var $grandTotal = $('#grand-total');
+
+                $.ajax({
+                    url: '@Url.Action("UpdateQuantity", "Cart")',
+                    type: 'POST',
+                    data: {
+                        cartDetailId: cartDetailId,
+                        change: -1
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            var newQuantity = response.newQuantity;
+                            $quantityInput.val(newQuantity);
+
+                            // Cập nhật tổng tiền của sản phẩm
+                            var price = parseFloat(response.price);
+                            var total = price * newQuantity;
+                            $itemTotal.text(total.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật tổng tiền giỏ hàng
+                            var grandTotal = response.grandTotal;
+                            $grandTotal.text(grandTotal.toLocaleString('vi-VN') + 'đ');
+
+                            // Cập nhật badge giỏ hàng
+                            loadCartItemCount();
+
+                            // Nếu số lượng bằng 0, xóa dòng sản phẩm
+                            if (newQuantity <= 0) {
+                                $quantityInput.closest('tr').remove();
+                                if ($('tbody tr').length === 0) {
+                                    window.location.reload();
+                                }
+                            }
+                        } else {
+                            alert('Có lỗi xảy ra: ' + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert('Đã xảy ra lỗi khi cập nhật số lượng.');
+                    }
+                });
+            });
+        });
+    </script>
+}

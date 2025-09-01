@@ -1,0 +1,104 @@
+﻿@model ProjectBanHang.ViewModel.LoginVM
+
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<!-- CSS làm đẹp và căn giữa -->
+<style>
+    body {
+        background: linear-gradient(to right, #e0f9b5, #a8dadc);
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-page {
+        display: flex;
+        justify-content: center;
+        padding: 80px 15px; /* Để không đè menu */
+    }
+
+    .login-wrapper {
+        max-width: 420px;
+        width: 100%;
+        padding: 40px 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(12px);
+    }
+
+        .login-wrapper h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: #2a9d8f;
+        }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .btn-success {
+        padding: 10px;
+        font-weight: 500;
+        border-radius: 10px;
+    }
+
+    label {
+        font-weight: 500;
+    }
+
+    /* Thông báo lỗi */
+    .alert-error {
+        background-color: rgba(220, 38, 38, 0.1);
+        color: #dc2626;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 14px;
+        border: 1px solid #dc2626;
+    }
+</style>
+
+<!-- HTML nội dung đăng nhập -->
+<div class="login-page">
+    <div class="login-wrapper">
+        <h2>Đăng nhập</h2>
+
+        <!-- Hiển thị thông báo lỗi từ ModelState -->
+        @if (!ViewData.ModelState.IsValid)
+        {
+            var errorMessage = ViewData.ModelState["myError"]?.Errors.FirstOrDefault()?.ErrorMessage;
+            if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert-error">
+                    @errorMessage
+                </div>
+            }
+        }
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Username)
+                @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Tên đăng nhập" })
+                @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Mật khẩu" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <button type="submit" class="btn btn-success w-100">Đăng nhập</button>
+        }
+    </div>
+</div>

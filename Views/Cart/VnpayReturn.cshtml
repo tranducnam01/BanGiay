@@ -1,0 +1,141 @@
+﻿@model dynamic
+
+@{
+    ViewBag.Title = "Kết quả thanh toán VNPAY";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+}
+
+<style>
+    .result-container {
+        padding: 30px 0;
+        background-color: #f5f5f5;
+    }
+
+    .result-box {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .section-title {
+        color: #2a9d8f;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #2a9d8f;
+        padding-bottom: 10px;
+    }
+
+    .success-message {
+        color: #28a745;
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+
+    .error-message {
+        color: #dc2626;
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+
+    .details {
+        margin-bottom: 20px;
+    }
+
+        .details p {
+            margin: 5px 0;
+            font-size: 1rem;
+            color: #333;
+        }
+
+            .details p strong {
+                display: inline-block;
+                width: 150px;
+                font-weight: 500;
+            }
+
+    .btn-primary {
+        background-color: #2a9d8f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        color: #fff;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        margin: 5px;
+    }
+
+        .btn-primary:hover {
+            background-color: #e76f51;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        color: #fff;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+        display: inline-block;
+        margin: 5px;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+</style>
+
+<div class="result-container">
+    <div class="container">
+        <div class="result-box">
+            <h4 class="section-title">Kết quả thanh toán VNPAY</h4>
+
+            @if (ViewBag.SuccessMessage != null)
+            {
+                <div class="success-message">
+                    @ViewBag.SuccessMessage
+                </div>
+                <div class="details">
+                    <p><strong>Mã đơn hàng:</strong> @ViewBag.OrderId</p>
+                    <p><strong>Số tiền:</strong> @ViewBag.Amount.ToString("N0")đ</p>
+                    <p><strong>Mã giao dịch VNPAY:</strong> @ViewBag.TransactionNo</p>
+                </div>
+                <div class="text-center">
+                    <a href="@Url.Action("OrderConfirmation", "Cart", new { orderId = ViewBag.OrderId })" class="btn-primary">Xem chi tiết đơn hàng</a>
+                    <a href="@Url.Action("Index", "Home")" class="btn-secondary">Quay lại trang chủ</a>
+                </div>
+            }
+            else if (ViewBag.Error != null)
+            {
+                <div class="error-message">
+                    @ViewBag.Error
+                </div>
+                <div class="details">
+                    <p><strong>Mã lỗi:</strong> @ViewBag.ResponseCode</p>
+                    <p><strong>Chi tiết:</strong> Thanh toán không thành công, vui lòng thử lại hoặc liên hệ hỗ trợ.</p>
+                </div>
+                <div class="text-center">
+                    <a href="@Url.Action("Checkout", "Cart")" class="btn-primary">Thử lại thanh toán</a>
+                    <a href="@Url.Action("Index", "Home")" class="btn-secondary">Quay lại trang chủ</a>
+                </div>
+            }
+            else
+            {
+                <div class="error-message">
+                    Đã xảy ra lỗi không xác định. Vui lòng thử lại.
+                </div>
+                <div class="text-center">
+                    <a href="@Url.Action("Checkout", "Cart")" class="btn-primary">Thử lại thanh toán</a>
+                    <a href="@Url.Action("Index", "Home")" class="btn-secondary">Quay lại trang chủ</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

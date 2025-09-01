@@ -1,0 +1,124 @@
+﻿@model ProjectBanHang.Models.ProductViewModel
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-4">Chi tiết sản phẩm</h2>
+
+<div class="bg-white shadow rounded-lg p-6">
+    <h4 class="text-xl font-semibold mb-4">@Model.Title</h4>
+    <dl class="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2">
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Tên sản phẩm</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.Title)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Mã sản phẩm</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.ProductCode)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Giá</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Model.Price.ToString("N0") VNĐ</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Giá giảm</dt>
+            <dd class="mt-1 text-sm text-gray-900">
+                @if (Model.DiscountPrice.HasValue)
+                {
+                    @Model.DiscountPrice.Value.ToString("N0") <span>VNĐ</span>
+                    if (Model.DiscountPercentage.HasValue)
+                    {
+                        <span class="text-green-500">(@Model.DiscountPercentage.Value.ToString("F2")%)</span>
+                    }
+                }
+                else
+                {
+                    <span>Không có giảm giá</span>
+                }
+            </dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Danh mục</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(string.IsNullOrEmpty(Model.ProductCategoryTitle) ? "Không có danh mục" : Model.ProductCategoryTitle)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Thương hiệu</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(string.IsNullOrEmpty(Model.BrandTitle) ? "Không có thương hiệu" : Model.BrandTitle)</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Trạng thái</dt>
+            <dd class="mt-1 text-sm text-gray-900">@(Model.IsActive ? "Hoạt động" : "Không hoạt động")</dd>
+        </div>
+        <div class="sm:col-span-1">
+            <dt class="text-sm font-medium text-gray-500">Ngày tạo</dt>
+            <dd class="mt-1 text-sm text-gray-900">@Html.DisplayFor(model => model.CreatedDate)</dd>
+        </div>
+    </dl>
+
+    <!-- Hình ảnh -->
+    <div class="mt-6">
+        <h5 class="text-lg font-medium text-gray-700">Hình ảnh sản phẩm</h5>
+        @if (Model.ProductImages.Any())
+        {
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                @foreach (var image in Model.ProductImages)
+                {
+                    <div class="text-center">
+                        <div class="w-32 h-32 flex items-center justify-center bg-gray-100 rounded-md border border-gray-300">
+                            @if (image.ImageData != null)
+                            {
+                                <img src="data:image/jpeg;base64,@Convert.ToBase64String(image.ImageData)" alt="Hình ảnh sản phẩm" class="max-w-full max-h-full object-contain rounded-md" />
+                            }
+                        </div>
+                        <p class="mt-1 text-sm text-gray-900">@(image.IsDefault ? "Mặc định" : "")</p>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-sm text-gray-500 mt-2">Chưa có hình ảnh.</p>
+        }
+    </div>
+
+    <!-- Biến thể -->
+    <div class="mt-6">
+        <h5 class="text-lg font-medium text-gray-700">Biến thể sản phẩm</h5>
+        @if (Model.ProductVariants.Any())
+        {
+            <div class="overflow-x-auto mt-2">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Màu</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Số lượng tồn</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Giá</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @foreach (var variant in Model.ProductVariants)
+                        {
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@variant.Size</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@variant.Color</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@variant.StockQuantity</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@variant.VariantPrice</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-sm text-gray-500 mt-2">Chưa có biến thể.</p>
+        }
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="@Url.Action("Edit", new { id = Model.Id })" class="text-yellow-500 hover:underline mr-4">Sửa</a>
+    <a href="@Url.Action("Index")" class="text-blue-500 hover:underline">Quay lại danh sách</a>
+</div>

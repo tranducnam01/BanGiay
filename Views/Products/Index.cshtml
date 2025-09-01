@@ -1,0 +1,385 @@
+﻿@using ProjectBanHang.Models
+@model dynamic
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    var products = ViewBag.Products as List<ProductDisplayModel> ?? new List<ProductDisplayModel>();
+    var pagination = ViewBag.Pagination as Pagination ?? new Pagination();
+    var categories = ViewBag.Categories as List<ProductCategory> ?? new List<ProductCategory>();
+    var brands = ViewBag.Brands as List<Brand> ?? new List<Brand>();
+    var sizes = ViewBag.Sizes as List<string> ?? new List<string>();
+}
+
+<style>
+    .product-title {
+        color: #212529;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 16px;
+        font-weight: 600;
+        display: block;
+    }
+
+        .product-title:hover,
+        .product-title:focus {
+            color: #dc2626; /* Đỏ nổi bật */
+        }
+
+    .filter-section {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+    }
+
+        .filter-section h5 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .filter-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+            .filter-section ul li {
+                margin-bottom: 10px;
+            }
+
+        .filter-section input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: #dc2626;
+        }
+
+        .filter-section a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .filter-section a:hover {
+                color: #dc2626;
+            }
+
+            .filter-section a.text-danger {
+                color: #dc2626 !important;
+            }
+
+    .pagination .page-item.active .page-link {
+        background-color: #dc2626;
+        border-color: #dc2626;
+        color: white;
+    }
+
+    .pagination .page-link {
+        color: #dc2626;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+    }
+
+        .pagination .page-link:hover {
+            background-color: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+
+    .banner-section {
+        background: linear-gradient(90deg, #dc2626 0%, #f87171 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .banner-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .banner-section p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+    .product-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+    .product-price {
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .original-price {
+        font-size: 14px;
+        color: #999;
+        text-decoration: line-through;
+        margin-right: 8px;
+    }
+
+    .discount-price {
+        color: #dc2626;
+    }
+</style>
+
+<!-- Container chính -->
+<div class="container my-5">
+    <div class="row">
+        <!-- Bộ lọc bên trái -->
+        <div class="col-md-3">
+            <div class="filter-section">
+                <!-- Lọc theo danh mục -->
+                <h5>DANH MỤC SẢN PHẨM</h5>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Index", "Products", new { isHot = ViewBag.IsHot, isSale = ViewBag.IsSale, isHome = ViewBag.IsHome })" class="@(ViewBag.CategoryId == null ? "text-danger fw-bold" : "")">Tất cả</a>
+                    </li>
+                    @foreach (var category in categories)
+                    {
+                        <li>
+                            <a href="@Url.Action("Index", "Products", new { categoryId = category.Id, isHot = ViewBag.IsHot, isSale = ViewBag.IsSale, isHome = ViewBag.IsHome })" class="@(ViewBag.CategoryId == category.Id ? "text-danger fw-bold" : "")">@category.Title</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <!-- Lọc theo giá -->
+                <h5>GIÁ</h5>
+                <ul>
+                    <li>
+                        <input type="checkbox" id="priceRange_0-1000000" @(ViewBag.PriceRange == "0-1000000" ? "checked" : "") onchange="applyFilters('priceRange', '0-1000000')" />
+                        <label for="priceRange_0-1000000">Dưới 1.000.000đ</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="priceRange_1000000-2000000" @(ViewBag.PriceRange == "1000000-2000000" ? "checked" : "") onchange="applyFilters('priceRange', '1000000-2000000')" />
+                        <label for="priceRange_1000000-2000000">1.000.000đ - 2.000.000đ</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="priceRange_2000000-3000000" @(ViewBag.PriceRange == "2000000-3000000" ? "checked" : "") onchange="applyFilters('priceRange', '2000000-3000000')" />
+                        <label for="priceRange_2000000-3000000">2.000.000đ - 3.000.000đ</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="priceRange_3000000-" @(ViewBag.PriceRange == "3000000-" ? "checked" : "") onchange="applyFilters('priceRange', '3000000-')" />
+                        <label for="priceRange_3000000-">Trên 3.000.000đ</label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <!-- Lọc theo kích thước -->
+                <h5>KÍCH THƯỚC</h5>
+                <ul>
+                    @foreach (var s in sizes.OrderBy(s => s))
+                    {
+                        <li>
+                            <input type="checkbox" id="size_@s" @(ViewBag.Size == s ? "checked" : "") onchange="applyFilters('size', '@s')" />
+                            <label for="size_@s">@s</label>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="filter-section">
+                <!-- Lọc theo thương hiệu -->
+                <h5>THƯƠNG HIỆU</h5>
+                @if (brands.Any())
+                {
+                    <ul>
+                        @foreach (var brand in brands)
+                        {
+                            <li>
+                                <input type="checkbox" id="brandId_@brand.Id" @(ViewBag.BrandId != null && ViewBag.BrandId == brand.Id ? "checked" : "") onchange="applyFilters('brandId', '@brand.Id')" />
+                                <label for="brandId_@brand.Id">@brand.Title</label>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>Không có thương hiệu nào.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="col-md-9">
+            <!-- Banner -->
+            <div class="banner-section">
+                <h2>KÈO NGON THÁNG 4</h2>
+                <p>Giảm giá lên đến 50% - Săn deal cực hot ngay hôm nay!</p>
+            </div>
+
+            <!-- Thanh sắp xếp -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <p class="text-muted">Tổng số sản phẩm: @pagination.TotalItems</p>
+                </div>
+                <div>
+                    <select class="form-select" onchange="applySort(this.value)" style="border-radius: 5px; border-color: #ddd;">
+                        <option value="">Sắp xếp</option>
+                        <option value="price_asc" @(ViewBag.SortOrder == "price_asc" ? "selected" : "")>Giá: Thấp đến Cao</option>
+                        <option value="price_desc" @(ViewBag.SortOrder == "price_desc" ? "selected" : "")>Giá: Cao đến Thấp</option>
+                        <option value="title_asc" @(ViewBag.SortOrder == "title_asc" ? "selected" : "")>Tên: A-Z</option>
+                        <option value="title_desc" @(ViewBag.SortOrder == "title_desc" ? "selected" : "")>Tên: Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Danh sách sản phẩm dạng lưới -->
+            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-3 g-4">
+                @if (products.Any())
+                {
+                    foreach (var item in products)
+                    {
+                        var titleParts = item.Title.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                        var mainTitle = titleParts.Length > 0 ? titleParts[0].Trim() : item.Title;
+                        var description = titleParts.Length > 1 ? titleParts[1].Trim() : "";
+
+                        <div class="col">
+                            <div class="bg-white rounded-lg overflow-hidden d-block h-100 product-card position-relative">
+                                <!-- Link bao toàn bộ card -->
+                                @if (item.Id > 0)
+                                {
+                                    <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="stretched-link no-underline"></a>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("Index", "Home")" class="stretched-link no-underline"></a>
+                                    System.Diagnostics.Debug.WriteLine($"Invalid product ID: {item.Id} for product: {item.Title}");
+                                }
+
+                                <!-- Nhãn giảm giá -->
+                                <div class="position-absolute top-2 start-2 d-flex flex-column gap-1 z-1">
+                                    <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Kèo Ngon</span>
+                                    @if (item.DiscountPercentage.HasValue && item.DiscountPercentage > 0)
+                                    {
+                                        <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Giảm @item.DiscountPercentage%</span>
+                                    }
+                                </div>
+
+                                <!-- Hình ảnh sản phẩm (chỉ hiển thị DefaultImage) -->
+                                @if (!string.IsNullOrEmpty(item.DefaultImage))
+                                {
+                                    <div class="d-flex align-items-center justify-content-center p-3" style="height: 300px; background-color: #f5f5f5;">
+                                        <img src="data:image/jpeg;base64,@item.DefaultImage" alt="@item.Title" class="img-fluid" style="max-height: 250px; object-fit: contain;" />
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="d-flex align-items-center justify-content-center bg-gray-100" style="height: 300px;">
+                                        <span>Không có ảnh</span>
+                                    </div>
+                                }
+
+                                <!-- Thông tin sản phẩm -->
+                                <div class="p-3 text-start">
+                                    <h3 class="fs-6 mb-1">
+                                        @if (item.Id > 0)
+                                        {
+                                            <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="product-title">
+                                                <span>@mainTitle</span>
+                                                <br />
+                                                <span style="font-size: 14px; font-weight: 400; color: #666;">@description</span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@Url.Action("Index", "Home")" class="product-title">
+                                                <span>@mainTitle</span>
+                                                <br />
+                                                <span style="font-size: 14px; font-weight: 400; color: #666;">@description</span>
+                                            </a>
+                                        }
+                                    </h3>
+                                    <p class="product-price">
+                                        @if (item.DiscountPrice.HasValue && item.DiscountPrice < item.Price && item.DiscountPercentage.HasValue && item.DiscountPercentage > 0)
+                                        {
+                                            <span class="original-price">@(((decimal)item.Price).ToString("N0"))đ</span>
+                                            <span class="discount-price">@(((decimal)item.DiscountPrice).ToString("N0"))đ</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="discount-price">@(((decimal)item.Price).ToString("N0"))đ</span>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <p class="text-center py-5 text-muted">Không có sản phẩm nào phù hợp .</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Phân trang -->
+            @if (pagination.TotalPages > 1)
+            {
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <!-- Nút Previous -->
+                        <li class="page-item @(pagination.CurrentPage == 1 ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = pagination.CurrentPage - 1, searchString = ViewBag.SearchString, categoryId = ViewBag.CategoryId, sortOrder = ViewBag.SortOrder, isHome = ViewBag.IsHome, isSale = ViewBag.IsSale, isHot = ViewBag.IsHot, priceRange = ViewBag.PriceRange, size = ViewBag.Size, brandId = ViewBag.BrandId })" aria-label="Previous">
+                                <span aria-hidden="true">«</span>
+                            </a>
+                        </li>
+
+                        <!-- Các trang -->
+                        @for (int i = 1; i <= pagination.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == pagination.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Index", new { page = i, searchString = ViewBag.SearchString, categoryId = ViewBag.CategoryId, sortOrder = ViewBag.SortOrder, isHome = ViewBag.IsHome, isSale = ViewBag.IsSale, isHot = ViewBag.IsHot, priceRange = ViewBag.PriceRange, size = ViewBag.Size, brandId = ViewBag.BrandId })">@i</a>
+                            </li>
+                        }
+
+                        <!-- Nút Next -->
+                        <li class="page-item @(pagination.CurrentPage == pagination.TotalPages ? "disabled" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = pagination.CurrentPage + 1, searchString = ViewBag.SearchString, categoryId = ViewBag.CategoryId, sortOrder = ViewBag.SortOrder, isHome = ViewBag.IsHome, isSale = ViewBag.IsSale, isHot = ViewBag.IsHot, priceRange = ViewBag.PriceRange, size = ViewBag.Size, brandId = ViewBag.BrandId })" aria-label="Next">
+                                <span aria-hidden="true">»</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function applySort(sortOrder) {
+        const urlParams = new URLSearchParams(window.location.search);
+        urlParams.set('sortOrder', sortOrder);
+        urlParams.set('page', '1'); // Reset về trang 1 khi thay đổi sắp xếp
+        window.location.search = urlParams.toString();
+    }
+
+    function applyFilters(filterType, value) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const checkbox = document.querySelector(`#${filterType}_${value}`);
+        if (checkbox.checked) {
+            urlParams.set(filterType, value);
+        } else {
+            urlParams.delete(filterType);
+        }
+        urlParams.set('page', '1'); // Reset về trang 1 khi thay đổi bộ lọc
+        window.location.search = urlParams.toString();
+    }
+</script>

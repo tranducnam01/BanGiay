@@ -1,0 +1,206 @@
+﻿@model List<ProjectBanHang.Models.Order>
+
+@{
+    ViewBag.Title = "Thống kê doanh thu";
+}
+
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Thống kê doanh thu</h2>
+
+    <!-- Bộ lọc -->
+    @using (Html.BeginForm("Index", "Reports", FormMethod.Get, new { @class = "mb-6" }))
+    {
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label for="StartDate" class="block text-gray-700">Từ ngày</label>
+                <input type="date" name="StartDate" id="StartDate" value="@(ViewBag.Filter?.StartDate?.ToString("yyyy-MM-dd"))" class="w-full p-2 border rounded" />
+            </div>
+            <div>
+                <label for="EndDate" class="block text-gray-700">Đến ngày</label>
+                <input type="date" name="EndDate" id="EndDate" value="@(ViewBag.Filter?.EndDate?.ToString("yyyy-MM-dd"))" class="w-full p-2 border rounded" />
+            </div>
+            <div>
+                <label for="TimeFilter" class="block text-gray-700">Lọc theo</label>
+                @Html.DropDownList("TimeFilter", new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Tất cả", Value = "all", Selected = ViewBag.Filter?.TimeFilter == "all" },
+                    new SelectListItem { Text = "Hôm nay", Value = "day", Selected = ViewBag.Filter?.TimeFilter == "day" },
+                    new SelectListItem { Text = "Tuần này", Value = "week", Selected = ViewBag.Filter?.TimeFilter == "week" },
+                    new SelectListItem { Text = "Tháng này", Value = "month", Selected = ViewBag.Filter?.TimeFilter == "month" }
+                }, new { @class = "w-full p-2 border rounded" })
+            </div>
+            <div class="col-span-3">
+                <button type="submit" class="bg-main text-white px-4 py-2 rounded hover:bg-accent">Lọc</button>
+                <a href="@Url.Action("DownloadReport", new { StartDate = ViewBag.Filter?.StartDate, EndDate = ViewBag.Filter?.EndDate, TimeFilter = ViewBag.Filter?.TimeFilter })" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 ml-2">Tải báo cáo PDF</a>
+            </div>
+        </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div class="bg-green-100 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-green-800">Tổng doanh thu</h3>
+            <p class="text-2xl font-bold text-green-900">@ViewBag.TotalRevenue.ToString("N0")đ</p>
+        </div>
+        <div class="bg-blue-100 p-4 rounded-lg">
+            <h3 class="text-lg font-medium text-blue-800">Số lượng đơn hàng</h3>
+            <p class="text-2xl font-bold text-blue-900">@ViewBag.TotalOrders</p>
+        </div>
+    </div>
+
+    <div class="bg-gray-100 p-4 rounded-lg mb-6">
+        <p class="text-gray-700">Thời gian: Từ @ViewBag.StartDate đến @ViewBag.EndDate</p>
+    </div>
+
+    <!-- Biểu đồ -->
+    <div class="mb-6">
+        <canvas id="revenueChart" width="400" height="200"></canvas>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-main text-white">
+                        <th class="p-3">Mã đơn hàng</th>
+                        <th class="p-3">Ngày đặt hàng</th>
+                        <th class="p-3">Tổng cộng</th>
+                        <th class="p-3">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr class="bg-white border-b hover:bg-gray-50">
+                            <td class="p-3">@order.Id</td>
+                            <td class="p-3">@order.CreatedDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="p-3">@order.TotalAmount.ToString("N0")đ</td>
+                            <td class="p-3">
+                                @{
+                                    string statusText = "Không xác định";
+                                    switch (order.Status)
+                                    {
+                                        case "Confirmed":
+                                            statusText = "Đã xác nhận";
+                                            break;
+                                        case "Shipped":
+                                            statusText = "Đang giao hàng";
+                                            break;
+                                        case "Delivered":
+                                            statusText = "Đã giao hàng";
+                                            break;
+                                        case "Cancelled":
+                                            statusText = "Đã hủy";
+                                            break;
+                                    }
+                                }
+                                @statusText
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-gray-600">Không có đơn hàng nào để thống kê.</p>
+    }
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script>
+    // Đăng ký plugin datalabels
+    Chart.register(ChartDataLabels);
+
+    var revenueData = @Html.Raw(Json.Encode(ViewBag.RevenueData));
+    var labels = revenueData.length > 0 ? revenueData.map(item => item[0]) : [];
+    var data = revenueData.length > 0 ? revenueData.map(item => item[1]) : [];
+
+    var ctx = document.getElementById('revenueChart').getContext('2d');
+
+    // Tạo gradient cho các cột
+    var gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, '#2a9d8f');
+    gradient.addColorStop(1, '#1f776d');
+
+    new Chart(ctx, {
+        type: 'bar', // Biểu đồ cột làm chính
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    type: 'bar', // Dataset cho cột
+                    label: 'Doanh thu (VND)',
+                    data: data,
+                    backgroundColor: gradient,
+                    borderColor: '#2a9d8f',
+                    borderWidth: 1,
+                    hoverBackgroundColor: '#f4a261',
+                    barThickness: 20,
+                },
+                {
+                    type: 'line', // Dataset cho đường xu hướng
+                    label: 'Xu hướng doanh thu',
+                    data: data,
+                    borderColor: '#f4a261',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.3,
+                    pointBackgroundColor: '#f4a261',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#f4a261',
+                }
+            ]
+        },
+        options: {
+            plugins: {
+                datalabels: {
+                    anchor: 'end',
+                    align: 'top',
+                    formatter: (value) => {
+                        return value.toLocaleString('vi-VN') + 'đ';
+                    },
+                    color: '#333',
+                    font: {
+                        weight: 'bold'
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) {
+                                label += ': ';
+                            }
+                            label += context.parsed.y.toLocaleString('vi-VN') + 'đ';
+                            return label;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value.toLocaleString('vi-VN') + 'đ';
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu (VND)'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Ngày'
+                    }
+                }
+            }
+        }
+    });
+</script>

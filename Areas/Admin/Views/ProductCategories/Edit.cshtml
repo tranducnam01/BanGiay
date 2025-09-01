@@ -1,0 +1,94 @@
+﻿@model ProjectBanHang.Models.ProductCategory
+
+@{
+    ViewBag.Title = "Sửa danh mục sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Sửa danh mục sản phẩm</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="bg-white shadow rounded-lg p-6">
+        <div class="grid grid-cols-1 gap-6">
+            @Html.HiddenFor(model => model.Id)
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tên danh mục</label>
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Mô tả</label>
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Biểu tượng (Icon URL)</label>
+                @Html.EditorFor(model => model.Icon, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Icon, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Danh mục cha</label>
+                @Html.DropDownList("ParentId", ViewBag.ParentCategories as SelectList, "Không có danh mục cha", new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" })
+                @Html.ValidationMessageFor(model => model.ParentId, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Thứ tự hiển thị</label>
+                @Html.EditorFor(model => model.DisplayOrder, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.DisplayOrder, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Title</label>
+                @Html.EditorFor(model => model.SeoTitle, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.SeoTitle, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Description</label>
+                @Html.EditorFor(model => model.SeoDescription, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.SeoDescription, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Keywords</label>
+                @Html.EditorFor(model => model.SeoKeywords, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.SeoKeywords, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Alias</label>
+                @Html.EditorFor(model => model.Alias, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Alias, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Trạng thái</label>
+                <div class="mt-1">
+                    @Html.CheckBoxFor(model => model.IsActive, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                    <span class="ml-2 text-sm text-gray-600">Kích hoạt</span>
+                </div>
+                @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div class="mt-6">
+                <button type="submit" class="bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="mt-6">
+    <a href="@Url.Action("Index")" class="text-blue-500 hover:underline">Quay lại danh sách</a>
+</div>
+
+@section Scripts {
+    @@Scripts.Render("~/bundles/jqueryval")
+}

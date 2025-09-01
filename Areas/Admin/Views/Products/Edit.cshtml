@@ -1,0 +1,328 @@
+﻿@model ProjectBanHang.Models.ProductViewModel
+
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/AdminLayoutPage1.cshtml";
+}
+
+<h2 class="text-2xl font-semibold mb-6">Sửa sản phẩm</h2>
+
+@using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="bg-white shadow rounded-lg p-6">
+        <div class="grid grid-cols-1 gap-6">
+            @Html.HiddenFor(model => model.Id)
+
+            @Html.ValidationSummary(true, "", new { @class = "text-red-500" })
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Tên sản phẩm</label>
+                @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Mã sản phẩm</label>
+                @Html.EditorFor(model => model.ProductCode, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.ProductCode, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Mô tả ngắn</label>
+                @Html.TextAreaFor(model => model.Description, new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", rows = "3" })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Chi tiết sản phẩm</label>
+                @Html.TextAreaFor(model => model.Detail, new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", rows = "5" })
+                @Html.ValidationMessageFor(model => model.Detail, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Giá gốc</label>
+                @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", type = "number", step = "1", min = "100000", @id = "Price" } })
+                @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-red-500 text-sm mt-1" })
+                <div class="mt-1 text-sm text-gray-500">
+                    <span>Giá hiện tại: </span>
+                    <span>@Model.Price.ToString("N0") VNĐ</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Giá khuyến mãi</label>
+                @Html.EditorFor(model => model.DiscountPrice, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", type = "number", step = "1", @id = "DiscountPrice" } })
+                @Html.ValidationMessageFor(model => model.DiscountPrice, "", new { @class = "text-red-500 text-sm mt-1" })
+                <div class="mt-1 text-sm text-gray-500">
+                    <span>Giá khuyến mãi hiện tại: </span>
+                    @if (Model.DiscountPrice.HasValue)
+                    {
+                        <span>@Model.DiscountPrice.Value.ToString("N0") VNĐ</span>
+                    }
+                    else
+                    {
+                        <span>Không có giá khuyến mãi</span>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Phần trăm giảm giá</label>
+                @Html.EditorFor(model => model.DiscountPercentage, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", type = "number", step = "0.01", @id = "DiscountPercentage" } })
+                @Html.ValidationMessageFor(model => model.DiscountPercentage, "", new { @class = "text-red-500 text-sm mt-1" })
+                <div class="mt-1 text-sm text-gray-500">
+                    <span>Phần trăm giảm giá hiện tại: </span>
+                    @if (Model.DiscountPercentage.HasValue)
+                    {
+                        <span>@Model.DiscountPercentage.Value.ToString("F2")%</span>
+                    }
+                    else
+                    {
+                        <span>Không có giảm giá</span>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Hiển thị ở trang chủ</label>
+                @Html.CheckBoxFor(model => model.IsHome, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                @Html.ValidationMessageFor(model => model.IsHome, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Đang khuyến mãi</label>
+                @Html.CheckBoxFor(model => model.IsSale, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                @Html.ValidationMessageFor(model => model.IsSale, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Sản phẩm nổi bật</label>
+                @Html.CheckBoxFor(model => model.IsFeature, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                @Html.ValidationMessageFor(model => model.IsFeature, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Sản phẩm hot</label>
+                @Html.CheckBoxFor(model => model.IsHot, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                @Html.ValidationMessageFor(model => model.IsHot, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Danh mục sản phẩm</label>
+                @Html.DropDownList("ProductCategoryId", ViewBag.ProductCategoryId as SelectList, "Chọn danh mục", new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" })
+                @Html.ValidationMessageFor(model => model.ProductCategoryId, "", new { @class = "text-red-500 text-sm mt-1" })
+                <div class="mt-1 text-sm text-gray-500">
+                    <span>Danh mục hiện tại: </span>
+                    <span>@(string.IsNullOrEmpty(Model.ProductCategoryTitle) ? "Không có danh mục" : Model.ProductCategoryTitle)</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Thương hiệu</label>
+                @Html.DropDownList("BrandId", ViewBag.BrandId as SelectList, "Chọn thương hiệu", new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" })
+                @Html.ValidationMessageFor(model => model.BrandId, "", new { @class = "text-red-500 text-sm mt-1" })
+                <div class="mt-1 text-sm text-gray-500">
+                    <span>Thương hiệu hiện tại: </span>
+                    <span>@(string.IsNullOrEmpty(Model.BrandTitle) ? "Không có thương hiệu" : Model.BrandTitle)</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Title</label>
+                @Html.EditorFor(model => model.SeoTitle, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.SeoTitle, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Description</label>
+                @Html.TextAreaFor(model => model.SeoDescription, new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm", rows = "3" })
+                @Html.ValidationMessageFor(model => model.SeoDescription, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">SEO Keywords</label>
+                @Html.EditorFor(model => model.SeoKeywords, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.SeoKeywords, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Alias</label>
+                @Html.EditorFor(model => model.Alias, new { htmlAttributes = new { @class = "mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-teal-500 focus:border-teal-500 sm:text-sm" } })
+                @Html.ValidationMessageFor(model => model.Alias, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Trạng thái</label>
+                <div class="mt-1">
+                    @Html.CheckBoxFor(model => model.IsActive, new { @class = "h-4 w-4 text-teal-500 focus:ring-teal-500 border-gray-300 rounded" })
+                    <span class="ml-2 text-sm text-gray-600">Kích hoạt</span>
+                </div>
+                @Html.ValidationMessageFor(model => model.IsActive, "", new { @class = "text-red-500 text-sm mt-1" })
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Hình ảnh sản phẩm</label>
+                <input type="file" name="ImageFiles" multiple class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100" />
+                <div class="mt-2 flex flex-wrap gap-4">
+                    @foreach (var image in Model.ProductImages)
+                    {
+                        <div class="relative">
+                            @if (image.ImageData != null)
+                            {
+                                <img src="data:image/jpeg;base64,@Convert.ToBase64String(image.ImageData)" alt="Product Image" class="w-24 h-24 object-cover rounded" />
+                            }
+                            <button type="button" onclick="deleteImage(@image.Id)" class="absolute top-0 right-0 bg-red-500 text-white rounded-full p-1">X</button>
+                            @if (!image.IsDefault)
+                            {
+                                <button type="button" onclick="setDefaultImage(@image.Id)" class="absolute bottom-0 right-0 bg-green-500 text-white rounded-full p-1">Set Default</button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Biến thể sản phẩm</label>
+                <div id="variants-container" class="mt-2">
+                    @if (Model.ProductVariants != null)
+                    {
+                        for (int i = 0; i < Model.ProductVariants.Count; i++)
+                        {
+                            <div class="variant flex items-center gap-4 mb-2">
+                                @Html.HiddenFor(model => model.ProductVariants[i].Id)
+                                <div>
+                                    <label>Kích thước</label>
+                                    @Html.EditorFor(model => model.ProductVariants[i].Size, new { htmlAttributes = new { @class = "border-gray-300 rounded-md shadow-sm sm:text-sm" } })
+                                </div>
+                                <div>
+                                    <label>Màu sắc</label>
+                                    @Html.EditorFor(model => model.ProductVariants[i].Color, new { htmlAttributes = new { @class = "border-gray-300 rounded-md shadow-sm sm:text-sm" } })
+                                </div>
+                                <div>
+                                    <label>Số lượng tồn kho</label>
+                                    @Html.EditorFor(model => model.ProductVariants[i].StockQuantity, new { htmlAttributes = new { @class = "border-gray-300 rounded-md shadow-sm sm:text-sm", type = "number" } })
+                                </div>
+                                <div>
+                                    <label>Giá biến thể</label>
+                                    @Html.EditorFor(model => model.ProductVariants[i].VariantPrice, new { htmlAttributes = new { @class = "border-gray-300 rounded-md shadow-sm sm:text-sm", type = "number", step = "1" } })
+                                    <div class="mt-1 text-sm text-gray-500">
+                                        <span>Giá hiện tại: </span>
+                                        @if (Model.ProductVariants[i].VariantPrice.HasValue)
+                                        {
+                                            <span>@Model.ProductVariants[i].VariantPrice.Value.ToString("N0") VNĐ</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Không có giá</span>
+                                        }
+                                    </div>
+                                </div>
+                                <button type="button" onclick="deleteVariant(@Model.ProductVariants[i].Id)" class="bg-red-500 text-white px-2 py-1 rounded">Xóa</button>
+                            </div>
+                        }
+                    }
+                </div>
+                <button type="button" onclick="addVariant()" class="mt-2 bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">Thêm biến thể</button>
+            </div>
+
+            <div class="mt-6">
+                <button type="submit" class="bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">Lưu thay đổi</button>
+                <a href="@Url.Action("Index")" class="ml-4 text-blue-500 hover:underline">Hủy</a>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @@Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Hàm tính toán giá khuyến mãi dựa trên giá gốc và phần trăm giảm giá
+        function updateDiscountPrice() {
+            var price = parseFloat(document.getElementById("Price").value) || 0;
+            var discountPercentage = parseFloat(document.getElementById("DiscountPercentage").value) || 0;
+            var discountPriceInput = document.getElementById("DiscountPrice");
+
+            if (price > 0 && discountPercentage > 0 && discountPercentage <= 100) {
+                var discountPrice = price * (1 - discountPercentage / 100);
+                discountPriceInput.value = Math.round(discountPrice); // Làm tròn số nguyên
+            } else {
+                discountPriceInput.value = ""; // Nếu không có giá trị hợp lệ, để trống
+            }
+        }
+
+        // Gắn sự kiện thay đổi cho Price và DiscountPercentage
+        document.getElementById("Price").addEventListener("input", updateDiscountPrice);
+        document.getElementById("DiscountPercentage").addEventListener("input", updateDiscountPrice);
+
+        // Gọi hàm khi trang tải để đảm bảo giá trị ban đầu được cập nhật
+        window.onload = function () {
+            updateDiscountPrice();
+        };
+
+        function addVariant() {
+            var index = document.querySelectorAll('.variant').length;
+            var html = `
+                <div class="variant flex items-center gap-4 mb-2">
+                    <div>
+                        <label>Kích thước</label>
+                        <input type="text" name="ProductVariants[${index}].Size" class="border-gray-300 rounded-md shadow-sm sm:text-sm" />
+                    </div>
+                    <div>
+                        <label>Màu sắc</label>
+                        <input type="text" name="ProductVariants[${index}].Color" class="border-gray-300 rounded-md shadow-sm sm:text-sm" />
+                    </div>
+                    <div>
+                        <label>Số lượng tồn kho</label>
+                        <input type="number" name="ProductVariants[${index}].StockQuantity" class="border-gray-300 rounded-md shadow-sm sm:text-sm" />
+                    </div>
+                    <div>
+                        <label>Giá biến thể</label>
+                        <input type="number" step="1" name="ProductVariants[${index}].VariantPrice" class="border-gray-300 rounded-md shadow-sm sm:text-sm" />
+                        <div class="mt-1 text-sm text-gray-500">
+                            <span>Giá hiện tại: </span>
+                            <span>Không có giá</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="this.parentElement.remove()" class="bg-red-500 text-white px-2 py-1 rounded">Xóa</button>
+                </div>`;
+            document.getElementById('variants-container').insertAdjacentHTML('beforeend', html);
+        }
+
+        function deleteImage(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa hình ảnh này?')) {
+                $.post('@Url.Action("DeleteImage")', { id: id }, function (response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert('Xóa hình ảnh thất bại.');
+                    }
+                });
+            }
+        }
+
+        function setDefaultImage(id) {
+            $.post('@Url.Action("SetDefaultImage")', { id: id }, function (response) {
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert('Đặt ảnh mặc định thất bại.');
+                }
+            });
+        }
+
+        function deleteVariant(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa biến thể này?')) {
+                $.post('@Url.Action("DeleteVariant")', { id: id }, function (response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert('Xóa biến thể thất bại.');
+                    }
+                });
+            }
+        }
+    </script>
+}

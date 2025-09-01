@@ -1,0 +1,495 @@
+﻿@using ProjectBanHang.Models
+@model IEnumerable<ProjectBanHang.Models.Brand>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    var featuredProducts = ViewBag.FeaturedProducts as List<ProductDisplayModel> ?? new List<ProductDisplayModel>();
+    var saleProducts = ViewBag.SaleProducts as List<ProductDisplayModel> ?? new List<ProductDisplayModel>();
+    var hotProducts = ViewBag.HotProducts as List<ProductDisplayModel> ?? new List<ProductDisplayModel>();
+    var searchString = ViewBag.SearchString as string;
+    var categoryId = ViewBag.CategoryId as int?;
+    var sortOrder = ViewBag.SortOrder as string;
+}
+
+<style>
+    .product-title {
+        color: #212529;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-size: 14px;
+    }
+
+        .product-title:hover,
+        .product-title:focus {
+            color: #dc2626; /* Đỏ nổi bật */
+        }
+
+    /* Cải thiện màu sắc các đồng hồ đếm ngược */
+    .countdown-badge {
+        background-color: #dc2626;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .countdown-label {
+        font-size: 35px;
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    /* Kiểu cho "Xem Tất Cả" */
+    .view-all-link {
+        font-size: 20px; /* Nhỏ hơn countdown-label một chút */
+        color: #dc2626;
+        font-weight: bold;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        .view-all-link:hover {
+            color: #b91c1c; /* Màu đỏ đậm hơn khi hover */
+            text-decoration: underline;
+        }
+</style>
+
+<!-- Slide chính -->
+<div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/img/slideshow_1.jpg" class="d-block w-100" style="height: 480px; object-fit: cover;" alt="Slide 1" />
+        </div>
+        <div class="carousel-item">
+            <img src="~/img/slideshow_2.jpg" class="d-block w-100" style="height: 480px; object-fit: cover;" alt="Slide 2" />
+        </div>
+        <div class="carousel-item">
+            <img src="~/img/slideshow_4.jpg" class="d-block w-100" style="height: 480px; object-fit: cover;" alt="Slide 2" />
+        </div>
+        <div class="carousel-item">
+            <img src="~/img/slideshow_5.jpg" class="d-block w-100" style="height: 480px; object-fit: cover;" alt="Slide 2" />
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Trước</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Tiếp</span>
+    </button>
+</div>
+
+<!-- Container cho các danh mục sản phẩm -->
+<div class="container my-5">
+    <!-- Danh mục: Kèo Ngon Tháng 4 -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <div class="d-flex align-items-center gap-3">
+                <h2 class="countdown-label">KÈO NGON THÁNG 5</h2>
+                <div class="d-flex gap-2" id="countdown-timer">
+                    <span class="countdown-badge" id="days">-- Ngày</span>
+                    <span class="countdown-badge" id="hours">-- Giờ</span>
+                    <span class="countdown-badge" id="minutes">-- Phút</span>
+                    <span class="countdown-badge" id="seconds">-- Giây</span>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "Products", new { isHome = true })" class="view-all-link">Xem Tất Cả</a>
+        </div>
+
+        <!-- Carousel sản phẩm -->
+        <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                @if (featuredProducts.Any())
+                {
+                    int itemsPerSlide = 5;
+                    int totalSlides = (int)Math.Ceiling((double)featuredProducts.Count / itemsPerSlide);
+
+                    for (int slideIndex = 0; slideIndex < totalSlides; slideIndex++)
+                    {
+                        <div class="carousel-item @(slideIndex == 0 ? "active" : "")">
+                            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4">
+                                @for (int i = slideIndex * itemsPerSlide; i < Math.Min((slideIndex + 1) * itemsPerSlide, featuredProducts.Count); i++)
+                                {
+                                    var item = featuredProducts[i];
+                                    var titleParts = item.Title.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                                    var mainTitle = titleParts.Length > 0 ? titleParts[0].Trim() : item.Title;
+                                    var description = titleParts.Length > 1 ? titleParts[1].Trim() : "";
+
+                                    <div class="col">
+                                        <div class="bg-white rounded-lg overflow-hidden d-block h-100 hover:shadow-md transition-shadow position-relative">
+                                            <!-- Link bao toàn bộ card -->
+                                            @if (item.Id > 0)
+                                            {
+                                                <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="stretched-link no-underline"></a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("Index", "Home")" class="stretched-link no-underline"></a>
+                                                System.Diagnostics.Debug.WriteLine($"Invalid product ID: {item.Id} for product: {item.Title}");
+                                            }
+
+                                            <!-- Nhãn Kéo Ngon và giảm giá -->
+                                            <div class="position-absolute top-2 start-2 d-flex flex-column gap-1 z-1">
+                                                <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Kèo Ngon</span>
+                                                @if (item.DiscountPercentage.HasValue)
+                                                {
+                                                    <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-@item.DiscountPercentage%</span>
+                                                }
+                                            </div>
+
+                                            <!-- Hình ảnh sản phẩm -->
+                                            @if (!string.IsNullOrEmpty(item.DefaultImage))
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center p-3" style="height: 250px;">
+                                                    <img src="data:image/jpeg;base64,@item.DefaultImage" alt="@item.Title" class="img-fluid" style="max-height: 200px; object-fit: contain;" />
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center bg-gray-100" style="height: 250px;">
+                                                    <span>Không có ảnh</span>
+                                                </div>
+                                            }
+
+                                            <!-- Thông tin sản phẩm -->
+                                            <div class="p-3 text-start">
+                                                <h3 class="fs-6 mb-1">
+                                                    @if (item.Id > 0)
+                                                    {
+                                                        <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="product-title">@mainTitle</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@Url.Action("Index", "Home")" class="product-title">@mainTitle</a>
+                                                    }
+                                                </h3>
+
+                                                <p class="text-[10px] text-black mb-2 line-clamp-1">@description</p>
+                                                <p class="text-sm font-bold" style="color: #dc2626;">
+                                                    <span>@(((decimal)item.Price).ToString("N0"))đ</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="carousel-item active">
+                        <p class="text-center py-5">Không có sản phẩm nào.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Nút điều hướng -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Tiếp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Danh mục: Đang Khuyến Mãi -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <div class="d-flex align-items-center gap-3">
+                <h2 class="countdown-label">ĐANG KHUYẾN MÃI</h2>
+            </div>
+            <a href="@Url.Action("Index", "Products", new { isSale = true })" class="view-all-link">Xem Tất Cả</a>
+        </div>
+
+        <!-- Carousel sản phẩm -->
+        <div id="saleCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                @if (saleProducts.Any())
+                {
+                    int itemsPerSlide = 5;
+                    int totalSlides = (int)Math.Ceiling((double)saleProducts.Count / itemsPerSlide);
+
+                    for (int slideIndex = 0; slideIndex < totalSlides; slideIndex++)
+                    {
+                        <div class="carousel-item @(slideIndex == 0 ? "active" : "")">
+                            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4">
+                                @for (int i = slideIndex * itemsPerSlide; i < Math.Min((slideIndex + 1) * itemsPerSlide, saleProducts.Count); i++)
+                                {
+                                    var item = saleProducts[i];
+                                    var titleParts = item.Title.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                                    var mainTitle = titleParts.Length > 0 ? titleParts[0].Trim() : item.Title;
+                                    var description = titleParts.Length > 1 ? titleParts[1].Trim() : "";
+
+                                    <div class="col">
+                                        <div class="bg-white rounded-lg overflow-hidden d-block h-100 hover:shadow-md transition-shadow position-relative">
+                                            <!-- Link bao toàn bộ card -->
+                                            @if (item.Id > 0)
+                                            {
+                                                <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="stretched-link no-underline"></a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("Index", "Home")" class="stretched-link no-underline"></a>
+                                                System.Diagnostics.Debug.WriteLine($"Invalid product ID: {item.Id} for product: {item.Title}");
+                                            }
+
+                                            <!-- Nhãn Kéo Ngon và giảm giá -->
+                                            <div class="position-absolute top-2 start-2 d-flex flex-column gap-1 z-1">
+                                                <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Khuyến Mãi</span>
+                                                @if (item.DiscountPercentage.HasValue)
+                                                {
+                                                    <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-@item.DiscountPercentage%</span>
+                                                }
+                                            </div>
+
+                                            <!-- Hình ảnh sản phẩm -->
+                                            @if (!string.IsNullOrEmpty(item.DefaultImage))
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center p-3" style="height: 250px;">
+                                                    <img src="data:image/jpeg;base64,@item.DefaultImage" alt="@item.Title" class="img-fluid" style="max-height: 200px; object-fit: contain;" />
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center bg-gray-100" style="height: 250px;">
+                                                    <span>Không có ảnh</span>
+                                                </div>
+                                            }
+
+                                            <!-- Thông tin sản phẩm -->
+                                            <div class="p-3 text-start">
+                                                <h3 class="fs-6 mb-1">
+                                                    @if (item.Id > 0)
+                                                    {
+                                                        <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="product-title">@mainTitle</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@Url.Action("Index", "Home")" class="product-title">@mainTitle</a>
+                                                    }
+                                                </h3>
+
+                                                <p class="text-[10px] text-black mb-2 line-clamp-1">@description</p>
+                                                <p class="text-sm font-bold" style="color: #dc2626;">
+                                                    <span>@(((decimal)item.Price).ToString("N0"))đ</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="carousel-item active">
+                        <p class="text-center py-5">Không có sản phẩm nào.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Nút điều hướng -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#saleCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#saleCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Tiếp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Danh mục: Sản Phẩm Nổi Bật -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <div class="d-flex align-items-center gap-3">
+                <h2 class="countdown-label">SẢN PHẨM NỔI BẬT</h2>
+            </div>
+            <a href="@Url.Action("Index", "Products", new { isHot = true })" class="view-all-link">Xem Tất Cả</a>
+        </div>
+
+        <!-- Carousel sản phẩm -->
+        <div id="hotCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                @if (hotProducts.Any())
+                {
+                    int itemsPerSlide = 5;
+                    int totalSlides = (int)Math.Ceiling((double)hotProducts.Count / itemsPerSlide);
+
+                    for (int slideIndex = 0; slideIndex < totalSlides; slideIndex++)
+                    {
+                        <div class="carousel-item @(slideIndex == 0 ? "active" : "")">
+                            <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4">
+                                @for (int i = slideIndex * itemsPerSlide; i < Math.Min((slideIndex + 1) * itemsPerSlide, hotProducts.Count); i++)
+                                {
+                                    var item = hotProducts[i];
+                                    var titleParts = item.Title.Split(new[] { " - " }, 2, StringSplitOptions.None);
+                                    var mainTitle = titleParts.Length > 0 ? titleParts[0].Trim() : item.Title;
+                                    var description = titleParts.Length > 1 ? titleParts[1].Trim() : "";
+
+                                    <div class="col">
+                                        <div class="bg-white rounded-lg overflow-hidden d-block h-100 hover:shadow-md transition-shadow position-relative">
+                                            <!-- Link bao toàn bộ card -->
+                                            @if (item.Id > 0)
+                                            {
+                                                <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="stretched-link no-underline"></a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@Url.Action("Index", "Home")" class="stretched-link no-underline"></a>
+                                                System.Diagnostics.Debug.WriteLine($"Invalid product ID: {item.Id} for product: {item.Title}");
+                                            }
+
+                                            <!-- Nhãn Kéo Ngon và giảm giá -->
+                                            <div class="position-absolute top-2 start-2 d-flex flex-column gap-1 z-1">
+                                                <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">Nổi Bật</span>
+                                                @if (item.DiscountPercentage.HasValue)
+                                                {
+                                                    <span class="bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded">-@item.DiscountPercentage%</span>
+                                                }
+                                            </div>
+
+                                            <!-- Hình ảnh sản phẩm -->
+                                            @if (!string.IsNullOrEmpty(item.DefaultImage))
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center p-3" style="height: 250px;">
+                                                    <img src="data:image/jpeg;base64,@item.DefaultImage" alt="@item.Title" class="img-fluid" style="max-height: 200px; object-fit: contain;" />
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center bg-gray-100" style="height: 250px;">
+                                                    <span>Không có ảnh</span>
+                                                </div>
+                                            }
+
+                                            <!-- Thông tin sản phẩm -->
+                                            <div class="p-3 text-start">
+                                                <h3 class="fs-6 mb-1">
+                                                    @if (item.Id > 0)
+                                                    {
+                                                        <a href="@Url.Action("Details", "Home", new { id = item.Id })" class="product-title">@mainTitle</a>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a href="@Url.Action("Index", "Home")" class="product-title">@mainTitle</a>
+                                                    }
+                                                </h3>
+
+                                                <p class="text-[10px] text-black mb-2 line-clamp-1">@description</p>
+                                                <p class="text-sm font-bold" style="color: #dc2626;">
+                                                    <span>@(((decimal)item.Price).ToString("N0"))đ</span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="carousel-item active">
+                        <p class="text-center py-5">Không có sản phẩm nào.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- Nút điều hướng -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#hotCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Trước</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#hotCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-dark rounded-circle p-2" style="width: 40px; height: 40px;"></span>
+                <span class="visually-hidden">Tiếp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Phần THƯƠNG HIỆU -->
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+            <div class="d-flex align-items-center gap-3">
+                <h2 class="countdown-label">THƯƠNG HIỆU</h2>
+            </div>
+            <a href="@Url.Action("Index", "Products")" class="view-all-link">Xem Tất Cả</a>
+        </div>
+        @{
+            var brands = ViewBag.Brands as IEnumerable<ProjectBanHang.Models.Brand>;
+        }
+        @if (brands != null && brands.Any())
+        {
+            <div class="row">
+                @foreach (var brand in brands)
+                {
+                    <div class="col-6 col-md-4 mb-4">
+                        <div class="brand-card bg-white rounded-lg shadow-md overflow-hidden transition-transform transform hover:scale-105">
+                            <a href="@Url.Action("Index", "Products", new { brand = brand.Alias ?? brand.Title?.ToLower() })">
+                                @if (brand.Image != null && brand.Image.Length > 0)
+                                {
+                                    var base64String = Convert.ToBase64String(brand.Image);
+                                    var imageSrc = $"data:image/jpeg;base64,{base64String}";
+                                    <img src="@imageSrc" alt="@(brand.Title ?? "Thương hiệu")" class="w-full h-48 object-cover" />
+                                }
+                                else
+                                {
+                                    <img src="~/Content/Images/default-brand.jpg" alt="@(brand.Title ?? "Thương hiệu")" class="w-full h-48 object-cover" />
+                                }
+                            </a>
+                            <div class="brand-card-body p-3 text-center">
+                                <p class="text-sm font-semibold text-gray-700">GIÀY BÓNG ĐÁ @(brand.Title?.ToUpper() ?? "THƯƠNG HIỆU")</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-gray-500 text-center">Hiện tại chưa có thương hiệu nào.</p>
+        }
+    </div>
+    
+</div>
+
+<script>
+    function startCountdown(targetDate) {
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("countdown-timer").innerHTML = "<span class='countdown-badge'>Đã kết thúc</span>";
+                clearInterval(interval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = `${days} Ngày`;
+            document.getElementById("hours").innerText = `${hours} Giờ`;
+            document.getElementById("minutes").innerText = `${minutes} Phút`;
+            document.getElementById("seconds").innerText = `${seconds} Giây`;
+        }
+
+        updateCountdown(); // Cập nhật ngay lúc tải trang
+        const interval = setInterval(updateCountdown, 1000);
+    }
+
+    // Ngày kết thúc: 30/04/2025 23:59:59
+    const countdownDate = new Date("2025-05-29T23:59:59").getTime();
+    startCountdown(countdownDate);
+</script>

@@ -1,0 +1,326 @@
+﻿@using ProjectBanHang.Models
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_LayoutPage2.cshtml";
+    var product = ViewBag.Product as ProductDisplayModel;
+}
+
+<style>
+    .product-image-thumbs {
+        max-height: 500px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: #ccc transparent;
+    }
+
+        .product-image-thumbs img {
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+            .product-image-thumbs img:hover {
+                opacity: 0.8;
+            }
+
+        .product-image-thumbs::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .product-image-thumbs::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .product-image-thumbs::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+
+    .discount-label {
+        background-color: #dc2626;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .price-original {
+        text-decoration: line-through;
+        color: #6b7280;
+    }
+
+    .price-discounted {
+        color: #dc2626;
+        font-weight: bold;
+    }
+
+    .size-btn {
+        border: 1px solid #d1d5db;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .size-btn:hover,
+        .size-btn.active {
+            border-color: #dc2626;
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+    .alert {
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 4px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+</style>
+
+<div class="container my-5">
+    @if (product != null)
+    {
+        <div class="row">
+            <!-- Cột trái: Hình ảnh sản phẩm -->
+            <div class="col-md-5">
+                <div class="d-flex flex-column gap-3">
+                    <!-- Hình ảnh chính -->
+                    <div class="main-image">
+                        @if (!string.IsNullOrEmpty(product.DefaultImage))
+                        {
+                            <img id="mainImage" src="data:image/jpeg;base64,@product.DefaultImage" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;" alt="@product.Title" />
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center bg-gray-100 rounded" style="height: 400px;">
+                                <span>Không có ảnh</span>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Danh sách hình ảnh phụ -->
+                    @if (product.Images != null && product.Images.Any())
+                    {
+                        <div class="product-image-thumbs d-flex flex-column gap-2">
+                            @foreach (var image in product.Images)
+                            {
+                                <img src="data:image/jpeg;base64,@image.ImageData" class="img-fluid rounded thumbnail" style="max-height: 100px; object-fit: contain;" alt="Thumbnail" data-image="data:image/jpeg;base64,@image.ImageData" />
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Cột phải: Thông tin sản phẩm -->
+            <div class="col-md-7">
+                <div class="d-flex flex-column gap-3">
+                    <!-- Tiêu đề và nhãn -->
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="discount-label">Kèo Ngon</span>
+                        @if (product.DiscountPercentage.HasValue)
+                        {
+                            <span class="discount-label">Giảm @product.DiscountPercentage%</span>
+                        }
+                        <h1 class="fs-4 fw-bold mb-0">@product.Title</h1>
+                    </div>
+
+                    <!-- Giá -->
+                    <div class="d-flex align-items-center gap-2">
+                        @if (product.DiscountPrice.HasValue)
+                        {
+                            <span class="fs-5 price-original">@(((decimal)product.Price).ToString("N0"))đ</span>
+                            <span class="fs-4 price-discounted">@(((decimal)product.DiscountPrice.Value).ToString("N0"))đ</span>
+                        }
+                        else
+                        {
+                            <span class="fs-4 price-discounted">@(((decimal)product.Price).ToString("N0"))đ</span>
+                        }
+                    </div>
+
+                    <!-- Thông tin thương hiệu và SKU -->
+                    <p class="text-muted">
+                        <strong>Nhãn Hiệu:</strong> @product.BrandTitle<br />
+                        <strong>SKU:</strong> @product.ProductCode
+                    </p>
+
+                    <!-- Cam kết (lấy từ mô tả) -->
+                    @if (!string.IsNullOrEmpty(product.Description))
+                    {
+                        <p class="text-red-600 fw-bold">
+                            @product.Description
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="text-red-600 fw-bold">
+                            Chưa có mô tả sản phẩm.
+                        </p>
+                    }
+
+                    <!-- Đặc điểm nổi bật -->
+                    <p class="text-yellow-600 fw-bold">
+                        ĐẶC BIỆT VAPOR 15 PRO TF TẶNG BALO NEYMARSPORT FOOTBALL BACKPACK BOLA
+                    </p>
+
+                    <!-- Mã giảm giá -->
+                    <div class="d-flex justify-content-between align-items-center bg-blue-100 p-3 rounded">
+                        <span class="text-blue-600 fw-bold">Giảm đến 50% khi thanh toán qua Fundiin.</span>
+                        <a href="#" class="text-blue-600 hover:underline">Xem thêm</a>
+                    </div>
+
+                    <!-- Lựa chọn kích thước -->
+                    <div>
+                        <h3 class="fs-6 fw-bold mb-2">SIZE (Hướng dẫn chọn size giày Nike)</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (product.ProductVariants != null && product.ProductVariants.Any())
+                            {
+                                foreach (var variant in product.ProductVariants.OrderBy(v => v.Size))
+                                {
+                                    <button class="size-btn" data-size="@variant.Size">@variant.Size</button>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-muted">Không có kích thước nào.</p>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động -->
+                    <div class="d-flex gap-3">
+                        <form id="buyNowForm" action="@Url.Action("BuyNow", "Cart")" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <input type="hidden" name="size" id="buyNowSize" />
+                            <button type="submit" id="buyNowBtn" class="btn btn-dark flex-grow-1">MUA NGAY</button>
+                        </form>
+                        <button id="addToCartBtn" class="btn btn-danger flex-grow-1" data-product-id="@product.Id">THÊM VÀO GIỎ HÀNG</button>
+                    </div>
+
+                    <!-- Khu vực hiển thị thông báo -->
+                    <div id="alertMessage" class="alert" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h2 class="text-2xl font-semibold text-red-600 mb-4">Đã xảy ra lỗi</h2>
+            <p class="text-gray-600 mb-4">Sản phẩm không tồn tại.</p>
+            <a href="@Url.Action("Index", "Home")" class="inline-block bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600">Quay lại trang chủ</a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Xử lý click vào hình ảnh phụ
+            $('.thumbnail').on('click', function () {
+                var newImage = $(this).data('image');
+                $('#mainImage').attr('src', newImage);
+                $('.thumbnail').removeClass('border-primary');
+                $(this).addClass('border-primary');
+            });
+
+            // Xử lý chọn kích thước
+            $('.size-btn').on('click', function () {
+                $('.size-btn').removeClass('active');
+                $(this).addClass('active');
+                $('#buyNowSize').val($(this).data('size')); // Cập nhật kích thước cho form
+            });
+
+            // Xử lý thêm vào giỏ hàng
+            $('#addToCartBtn').off('click').on('click', function () {
+                var productId = $(this).data('product-id');
+                var selectedSize = $('.size-btn.active').data('size');
+
+                console.log('Adding to cart - Product ID:', productId, 'Size:', selectedSize);
+
+                if (!selectedSize) {
+                    $('#alertMessage')
+                        .removeClass('alert-success alert-danger')
+                        .addClass('alert-danger')
+                        .text('Vui lòng chọn kích thước trước khi thêm vào giỏ hàng!')
+                        .fadeIn();
+                    setTimeout(function () {
+                        $('#alertMessage').fadeOut();
+                    }, 3000);
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddToCart", "Cart")',
+                    type: 'POST',
+                    data: {
+                        productId: productId,
+                        size: selectedSize,
+                        quantity: 1
+                    },
+                    success: function (response) {
+                        console.log('AddToCart Response:', response);
+                        var $alert = $('#alertMessage');
+                        if (response.success) {
+                            $alert
+                                .removeClass('alert-danger')
+                                .addClass('alert-success')
+                                .text(response.message)
+                                .fadeIn();
+                            // Cập nhật số lượng giỏ hàng
+                            if (typeof loadCartItemCount === 'function') {
+                                loadCartItemCount();
+                            }
+                        } else {
+                            $alert
+                                .removeClass('alert-success')
+                                .addClass('alert-danger')
+                                .text(response.message)
+                                .fadeIn();
+                        }
+                        setTimeout(function () {
+                            $alert.fadeOut();
+                        }, 3000);
+                    },
+                    error: function () {
+                        console.log('Error adding to cart');
+                        $('#alertMessage')
+                            .removeClass('alert-success')
+                            .addClass('alert-danger')
+                            .text('Đã xảy ra lỗi khi thêm vào giỏ hàng. Vui lòng thử lại.')
+                            .fadeIn();
+                        setTimeout(function () {
+                            $('#alertMessage').fadeOut();
+                        }, 3000);
+                    }
+                });
+            });
+
+            // Xử lý submit form mua ngay
+            $('#buyNowForm').on('submit', function (e) {
+                var selectedSize = $('.size-btn.active').data('size');
+                if (!selectedSize) {
+                    e.preventDefault();
+                    $('#alertMessage')
+                        .removeClass('alert-success alert-danger')
+                        .addClass('alert-danger')
+                        .text('Vui lòng chọn kích thước trước khi mua ngay!')
+                        .fadeIn();
+                    setTimeout(function () {
+                        $('#alertMessage').fadeOut();
+                    }, 3000);
+                }
+            });
+        });
+    </script>
+}

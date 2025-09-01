@@ -1,0 +1,171 @@
+﻿@model ProjectBanHang.ViewModel.ProfileVM
+
+@{
+    ViewBag.Title = "Hồ sơ người dùng";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<style>
+    .profile-page {
+        padding: 120px 15px 20px;
+        width: 100%;
+    }
+
+    .profile-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+        .profile-wrapper h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2a9d8f;
+            font-weight: 600;
+            font-size: 2rem;
+        }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ced4da;
+        padding: 10px;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #2a9d8f;
+            box-shadow: 0 0 5px rgba(42, 157, 143, 0.5);
+            outline: none;
+        }
+
+    .btn-success {
+        background: linear-gradient(90deg, #2a9d8f, #4ecdc4);
+        border: none;
+        padding: 12px 30px;
+        font-weight: 600;
+        border-radius: 8px;
+        color: white;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.4);
+            background: linear-gradient(90deg, #21887f, #45b7ae);
+        }
+
+    label {
+        font-weight: 500;
+        color: #2a9d8f;
+    }
+
+    .alert {
+        border-radius: 8px;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+</style>
+
+<div class="profile-page">
+    <div class="profile-wrapper">
+        <h2>Hồ sơ người dùng</h2>
+        @using (Html.BeginForm("Profile", "Account", FormMethod.Post, new { id = "profileForm" }))
+        {
+            <div class="row g-3">
+                <div id="messageAlert" class="col-12">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+                    }
+                    @if (TempData["ErrorMessage"] != null)
+                    {
+                        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+                    }
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.FullName, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", placeholder = "Họ tên" })
+                    @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.PhoneNumber, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Số điện thoại" })
+                    @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Address, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Address, new { @class = "form-control", placeholder = "Địa chỉ" })
+                    @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.City, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.City, new { @class = "form-control", placeholder = "Thành phố" })
+                    @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Birthday, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Birthday, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", @Value = Model.Birthday.HasValue ? Model.Birthday.Value.ToString("yyyy-MM-dd") : "" })
+                    @Html.ValidationMessageFor(m => m.Birthday, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success">Cập nhật</button>
+                @Html.AntiForgeryToken()
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            console.log("Profile script running");
+
+            // Nếu TempData có thông báo, hiển thị ngay khi tải trang
+            var successMessage = '@TempData["SuccessMessage"]';
+            var errorMessage = '@TempData["ErrorMessage"]';
+            if (successMessage) {
+                $("#messageAlert")
+                    .html('<div class="alert alert-success">' + successMessage + '</div>')
+                    .show();
+            }
+            if (errorMessage) {
+                $("#messageAlert")
+                    .html('<div class="alert alert-danger">' + errorMessage + '</div>')
+                    .show();
+            }
+
+            $("#profileForm").on("submit", function (e) {
+                console.log("Profile form submitted");
+            });
+        });
+    </script>
+}
