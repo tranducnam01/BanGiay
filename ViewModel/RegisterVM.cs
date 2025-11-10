@@ -23,5 +23,9 @@ namespace ProjectBanHang.ViewModel
         public DateTime? DateOfBirth { get; set; }
         public string Address { get; set; }
         public string City { get; set; }
+
+        [Required(ErrorMessage = "Vui lòng đồng ý với Điều khoản dịch vụ để tiếp tục đăng ký.")]
+        public bool TermsAccepted { get; set; }
+
     }
 }

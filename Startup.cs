@@ -1,6 +1,8 @@
 ﻿using Microsoft.Owin;
+using Microsoft.Owin.Security;
 using Owin;
 using System;
+using System.Configuration;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
 using Microsoft.Owin.Security.Cookies;
@@ -18,9 +20,12 @@ namespace ProjectBanHang
             app.UseCookieAuthentication(new CookieAuthenticationOptions()
             {
                 AuthenticationType = DefaultAuthenticationTypes.ApplicationCookie,
-                LoginPath = new PathString("/Account/Login")
+                LoginPath = new PathString("/Account/Login"),
+                CookieSecure = CookieSecureOption.Always, // Yêu cầu HTTPS
+                CookieHttpOnly = true            // Ngăn truy cập từ JavaScript
 
             });
+
             this.CreateRolesAndUser();
         }
         public void CreateRolesAndUser()
@@ -42,7 +47,7 @@ namespace ProjectBanHang
                 var user = new AppUser();
                 user.UserName = "admin";
                 user.Email = "admin@gmail.com";
-                string userPwd = "admin123";
+                string userPwd = ConfigurationManager.AppSettings["AdminPassword"]; ;
 
                 var chkUser = userManager.Create(user, userPwd);
                 if(chkUser.Succeeded)
@@ -64,7 +69,7 @@ namespace ProjectBanHang
                 var user = new AppUser();
                 user.UserName = "manager";
                 user.Email = "manager@gmail.com";
-                string userPwd = "manager123";
+                string userPwd = ConfigurationManager.AppSettings["ManagerPassword"];
 
                 var chkUser = userManager.Create(user, userPwd);
                 if (chkUser.Succeeded)

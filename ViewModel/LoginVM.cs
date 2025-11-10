@@ -10,7 +10,11 @@ namespace ProjectBanHang.ViewModel
     {
         [Required(ErrorMessage = "Username cannot be blank")]
         public string Username { get; set; }
+        
         [Required(ErrorMessage = "Password cannot be blank")]
         public string Password { get; set; }
+        
+        [Display(Name = "Mã xác nhận")]
+        public string CaptchaCode { get; set; }
     }
 }

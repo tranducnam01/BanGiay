@@ -1,74 +1,78 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\",
+  "WorkspaceRootPath": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|c:\\users\\huy\\onedrive\\desktop\\csharp\\projectbanhang\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:views\\home\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\identity\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:identity\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\identity\\appuserstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:identity\\appuserstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\identity\\appusermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:identity\\appusermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\identity\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:identity\\appuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\identitymigration\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:identitymigration\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\migrations\\prodbcontext\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:migrations\\prodbcontext\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\migrations\\prodbcontext\\202504161406091_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:migrations\\prodbcontext\\202504161406091_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\controllers\\vnpaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:controllers\\vnpaycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\views\\cart\\vnpayreturn.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:views\\cart\\vnpayreturn.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|c:\\users\\laptop\\source\\repos\\projectbanhang\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\viewmodel\\loginvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:viewmodel\\loginvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:areas\\admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\app_start\\throttleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:app_start\\throttleattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\viewmodel\\forgotpasswordvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:viewmodel\\forgotpasswordvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\viewmodel\\changepasswordvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:viewmodel\\changepasswordvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\promotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\promotion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\reportfiltermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\reportfiltermodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\subscribe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\subscribe.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\systemsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\viewmodel\\registervm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:viewmodel\\registervm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\viewmodel\\profilevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:viewmodel\\profilevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\wishlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\wishlist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\models\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:models\\checkoutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\app_start\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:app_start\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C75F104F-7344-443D-94F3-E09AEB73CBFD}|ProjectBanHang.csproj|solutionrelative:controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -78,221 +82,227 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 16,
           "Children": [
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Home\\Details.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Details.cshtml",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Home\\Details.cshtml",
-              "RelativeToolTip": "Views\\Home\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAABCCwHMAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-06-09T10:37:41.071Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AppUserManager.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUserManager.cs",
-              "RelativeDocumentMoniker": "Identity\\AppUserManager.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUserManager.cs",
-              "RelativeToolTip": "Identity\\AppUserManager.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:43:13.029Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AppUser.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUser.cs",
-              "RelativeDocumentMoniker": "Identity\\AppUser.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUser.cs",
-              "RelativeToolTip": "Identity\\AppUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:43:11.243Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Identity\\AppDbContext.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppDbContext.cs",
-              "RelativeToolTip": "Identity\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:43:01.986Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Configuration.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Migrations\\ProDBContext\\Configuration.cs",
-              "RelativeDocumentMoniker": "Migrations\\ProDBContext\\Configuration.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Migrations\\ProDBContext\\Configuration.cs",
-              "RelativeToolTip": "Migrations\\ProDBContext\\Configuration.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:42:34.064Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Configuration.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\IdentityMigration\\Configuration.cs",
-              "RelativeDocumentMoniker": "IdentityMigration\\Configuration.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\IdentityMigration\\Configuration.cs",
-              "RelativeToolTip": "IdentityMigration\\Configuration.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:42:21.545Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-13T09:44:28.515Z",
+              "WhenOpened": "2025-11-04T14:37:45.745Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "AppUserStore.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUserStore.cs",
-              "RelativeDocumentMoniker": "Identity\\AppUserStore.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Identity\\AppUserStore.cs",
-              "RelativeToolTip": "Identity\\AppUserStore.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "ThrottleAttribute.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\App_Start\\ThrottleAttribute.cs",
+              "RelativeDocumentMoniker": "App_Start\\ThrottleAttribute.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\App_Start\\ThrottleAttribute.cs",
+              "RelativeToolTip": "App_Start\\ThrottleAttribute.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAQwDUAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:43:14.918Z"
+              "WhenOpened": "2025-11-04T14:24:29.407Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Web.config",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Web.config",
-              "RelativeDocumentMoniker": "Web.config",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Web.config",
-              "RelativeToolTip": "Web.config",
-              "ViewState": "AgIAADkAAAAAAAAAAAAAAEYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2025-05-18T15:46:11.247Z",
-              "EditorCaption": ""
+              "DocumentIndex": 5,
+              "Title": "ForgotPasswordVM.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ForgotPasswordVM.cs",
+              "RelativeDocumentMoniker": "ViewModel\\ForgotPasswordVM.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ForgotPasswordVM.cs",
+              "RelativeToolTip": "ViewModel\\ForgotPasswordVM.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:23:24.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Promotion.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Promotion.cs",
+              "RelativeDocumentMoniker": "Models\\Promotion.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Promotion.cs",
+              "RelativeToolTip": "Models\\Promotion.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:22:57.47Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ReportFilterModel.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\ReportFilterModel.cs",
+              "RelativeDocumentMoniker": "Models\\ReportFilterModel.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\ReportFilterModel.cs",
+              "RelativeToolTip": "Models\\ReportFilterModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:22:53.135Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 9,
-              "Title": "202504161406091_InitialCreate.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Migrations\\ProDBContext\\202504161406091_InitialCreate.cs",
-              "RelativeDocumentMoniker": "Migrations\\ProDBContext\\202504161406091_InitialCreate.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Migrations\\ProDBContext\\202504161406091_InitialCreate.cs",
-              "RelativeToolTip": "Migrations\\ProDBContext\\202504161406091_InitialCreate.cs",
+              "Title": "Review.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Review.cs",
+              "RelativeDocumentMoniker": "Models\\Review.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Review.cs",
+              "RelativeToolTip": "Models\\Review.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-20T08:42:14.459Z"
+              "WhenOpened": "2025-11-04T14:22:52.19Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "Global.asax.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Global.asax.cs",
-              "RelativeDocumentMoniker": "Global.asax.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Global.asax.cs",
-              "RelativeToolTip": "Global.asax.cs",
+              "Title": "Subscribe.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Subscribe.cs",
+              "RelativeDocumentMoniker": "Models\\Subscribe.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Subscribe.cs",
+              "RelativeToolTip": "Models\\Subscribe.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-18T15:46:07.305Z"
+              "WhenOpened": "2025-11-04T14:22:50.403Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 11,
-              "Title": "CartController.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\CartController.cs",
-              "RelativeDocumentMoniker": "Controllers\\CartController.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\CartController.cs",
-              "RelativeToolTip": "Controllers\\CartController.cs",
-              "ViewState": "AgIAAAsIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "SystemSetting.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\SystemSetting.cs",
+              "RelativeDocumentMoniker": "Models\\SystemSetting.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\SystemSetting.cs",
+              "RelativeToolTip": "Models\\SystemSetting.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-17T11:10:13.015Z"
+              "WhenOpened": "2025-11-04T14:22:42.685Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ChangePasswordVM.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ChangePasswordVM.cs",
+              "RelativeDocumentMoniker": "ViewModel\\ChangePasswordVM.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ChangePasswordVM.cs",
+              "RelativeToolTip": "ViewModel\\ChangePasswordVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:22:38.199Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "VNPayController.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\VNPayController.cs",
-              "RelativeDocumentMoniker": "Controllers\\VNPayController.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\VNPayController.cs",
-              "RelativeToolTip": "Controllers\\VNPayController.cs",
+              "Title": "RegisterVM.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\RegisterVM.cs",
+              "RelativeDocumentMoniker": "ViewModel\\RegisterVM.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\RegisterVM.cs",
+              "RelativeToolTip": "ViewModel\\RegisterVM.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-17T11:10:04.915Z"
+              "WhenOpened": "2025-11-04T14:22:34.998Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 13,
-              "Title": "VnpayReturn.cshtml",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Cart\\VnpayReturn.cshtml",
-              "RelativeDocumentMoniker": "Views\\Cart\\VnpayReturn.cshtml",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Views\\Cart\\VnpayReturn.cshtml",
-              "RelativeToolTip": "Views\\Cart\\VnpayReturn.cshtml",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-05-17T11:09:52.425Z"
+              "Title": "ProfileVM.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ProfileVM.cs",
+              "RelativeDocumentMoniker": "ViewModel\\ProfileVM.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\ProfileVM.cs",
+              "RelativeToolTip": "ViewModel\\ProfileVM.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:22:32.122Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LoginVM.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\LoginVM.cs",
+              "RelativeDocumentMoniker": "ViewModel\\LoginVM.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\ViewModel\\LoginVM.cs",
+              "RelativeToolTip": "ViewModel\\LoginVM.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:22:27.954Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 14,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Controllers\\AccountController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Title": "Wishlist.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Wishlist.cs",
+              "RelativeDocumentMoniker": "Models\\Wishlist.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\Wishlist.cs",
+              "RelativeToolTip": "Models\\Wishlist.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-15T06:55:12.214Z"
+              "WhenOpened": "2025-11-04T14:22:12.85Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 15,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Title": "CheckoutViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\CheckoutViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\CheckoutViewModel.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Models\\CheckoutViewModel.cs",
+              "RelativeToolTip": "Models\\CheckoutViewModel.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-15T06:54:26.492Z"
+              "WhenOpened": "2025-11-04T14:22:05.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAiwBwAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-11-04T14:13:48.152Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Areas\\Admin\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\HUY\\OneDrive\\Desktop\\CSharp\\ProjectBanHang\\Areas\\Admin\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Areas\\Admin\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\App_Start\\EmailService.cs",
+              "RelativeDocumentMoniker": "App_Start\\EmailService.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\App_Start\\EmailService.cs",
+              "RelativeToolTip": "App_Start\\EmailService.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAAC0AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-15T06:54:09.706Z"
+              "WhenOpened": "2025-11-04T14:04:46.799Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAFQBAAAAAAAAAAAAAFQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T14:00:14.887Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\LAPTOP\\source\\repos\\ProjectBanHang\\Controllers\\CartController.cs",
+              "RelativeToolTip": "Controllers\\CartController.cs",
+              "ViewState": "AgIAAAYJAAAAAAAAAAA9wB4JAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-04T13:59:01.853Z"
             }
           ]
         }
